@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancellation & Refund Policy - Saraswati Eye Hospital Jind</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.cdnfonts.com/css/bank-gothic" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="assets/image/logoooooooooooooo.png">
+    <script src="https://use.fontawesome.com/releases/v5.15.4/js/all.js" defer></script>
+    <style>
+        /* Page-specific styles for cancellation and refund policy */
+        .policy-container {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        /* Fix top-bar contact info alignment */
+        header .top-bar .contact-info {
+            display: flex !important;
+            align-items: center !important;
+            gap: 15px !important;
+            order: 1;
+            font-size: 0.9rem;
+        }
+
+        header .top-bar .contact-info span {
+            display: flex !important;
+            align-items: center !important;
+            gap: 5px !important;
+            position: relative;
+        }
+
+        header .top-bar .contact-info i {
+            color: #FFD700 !important;
+        }
+
+        /* Ensure top-bar social icons are properly aligned */
+        header .top-bar .social-icons {
+            order: 2;
+        }
+
+        /* Ensure top-bar buttons are properly aligned */
+        header .top-bar .top-right-buttons {
+            order: 3;
+        }
+
+        /* Responsive styles for top-bar */
+        @media (max-width: 768px) {
+            header .top-bar {
+                flex-direction: column !important;
+                gap: 8px !important;
+                padding: 10px 15px !important;
+            }
+            
+            header .top-bar .contact-info {
+                font-size: 0.75rem !important;
+                gap: 8px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header .top-bar {
+                padding: 8px 10px !important;
+            }
+            
+            header .top-bar .contact-info {
+                font-size: 0.7rem !important;
+                gap: 8px !important;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        .page-header {
+            background: linear-gradient(135deg, #7157A0 0%, #8B6BC4 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(113, 87, 160, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hospital-info {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .hospital-info h2 {
+            color: #7157A0;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .hospital-info p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Policy Sections */
+        .policy-section {
+            background: white;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .policy-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(113, 87, 160, 0.2);
+        }
+
+        .policy-header {
+            background: linear-gradient(135deg, #7157A0 0%, #8B6BC4 100%);
+            color: white;
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .policy-header:hover {
+            background: linear-gradient(135deg, #5a4a7f 0%, #7a5ba8 100%);
+        }
+
+        .policy-header h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .policy-header i {
+            transition: transform 0.3s ease;
+        }
+
+        .policy-header.active i {
+            transform: rotate(180deg);
+        }
+
+        .policy-content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .policy-content.active {
+            padding: 25px;
+            max-height: 1000px;
+        }
+
+        .policy-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .policy-content li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .policy-content li:last-child {
+            border-bottom: none;
+        }
+
+        .policy-content li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #7157A0;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .policy-content p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        /* Important Notice */
+        .important-notice {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .important-notice::before {
+            content: '⚠️';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.3;
+        }
+
+        .important-notice h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .important-notice ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .important-notice li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .important-notice li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-top: 30px;
+        }
+
+        .contact-section h3 {
+            color: #7157A0;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #7157A0;
+        }
+
+        .contact-item i {
+            color: #7157A0;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .contact-item h4 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .contact-item p {
+            color: #666;
+        }
+
+        /* Back to Home Button */
+        .back-home {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #7157A0 0%, #8B6BC4 100%);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(113, 87, 160, 0.3);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(113, 87, 160, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .page-header p {
+                font-size: 1rem;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .policy-header {
+                padding: 15px 20px;
+            }
+
+            .policy-content.active {
+                padding: 20px;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .policy-header h3 {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            animation: slideInLeft 0.8s ease forwards;
+        }
+
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            animation: slideInRight 0.8s ease forwards;
+        }
+
+        @keyframes slideInRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="top-bar">
+            <div class="contact-info">
+                <span><i class="fa fa-envelope"></i> saraswatieyecarecentre@gmail.com</span>
+                <span class="divider">|</span>
+                <span><i class="fa fa-phone"></i> +91 97292-36700</span>
+            </div>
+            <div class="social-icons">
+                <a href="https://www.youtube.com/channel/UC20N0oFtFyMSQimvvfKUFzA" class="social-icon youtube-icon">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="https://www.facebook.com/people/Saraswati-Eye-care-And-Retina-Centre/100057587073474/# " class="social-icon facebook-icon">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="https://www.instagram.com/saraswatieyecarecentre/" class="social-icon instagram-icon">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+            <div class="top-right-buttons">
+                <a href="appointment.html" class="appointment-btn"><i class="fa fa-bell"></i> Appointment</a>
+            </div>
+        </div>
+
+        <div class="logo-nav">
+            <div class="logo">
+                <img src="assets/image/sarsawati__logo_21.png" alt="Saraswati Eye Care Centre Logo" />
+                <!-- <div class="logo-text">
+                    <h1>Saraswati <span class="eye">👁</span></h1>
+                    <p>EYE CARE CENTRE</p>
+                    <div class="super-speciality">A SUPER SPECIALITY EYE HOSPITAL</div>
+                </div> -->
+            </div>
+            <button class="menu-toggle" id="menuToggle"><i class="fa fa-bars"></i></button>
+
+            <nav id="mainNav">
+                <button class="close-menu" id="closeMenu"><i class="fa fa-times"></i></button>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="services.html">Services</a>
+                <a href="carrer.html">Carrer</a>
+                <a href="equipment.html">Equipments</a>
+                <a href="empanelment.html">Empanelment</a>
+                <a href="contact.html">Contact us</a>
+            </nav>
+        </div>
+        <div class="scroll-indicator"></div>
+    </header>
+
+    <div class="policy-container">
+        <div class="container">
+            <!-- Header Section -->
+            <div class="page-header fade-in">
+                <h1><i class="fas fa-shield-alt"></i> Cancellation & Refund Policy</h1>
+                <p>Transparent and Fair Policies for Your Peace of Mind</p>
+            </div>
+
+            <!-- Hospital Information -->
+            <div class="hospital-info slide-in-left">
+                <h2><i class="fas fa-hospital"></i> Saraswati Eye Hospital Jind</h2>
+                <p>Your Trusted Partner in Eye Care Excellence</p>
+            </div>
+
+            <!-- Cancellation Policy Section -->
+            <div class="policy-section slide-in-right">
+                <div class="policy-header" onclick="togglePolicy(this)">
+                    <h3><i class="fas fa-calendar-times"></i> Appointment Cancellation Policy</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="policy-content">
+                    <p>We understand that sometimes you may need to cancel or reschedule your appointment. To ensure efficient service for all patients, we have established the following cancellation policy:</p>
+                    
+                    <ul>
+                        <li><strong>24+ Hours Notice:</strong> Free cancellation with no charges</li>
+                        <li><strong>12-24 Hours Notice:</strong> 25% cancellation fee may apply</li>
+                        <li><strong>Less than 12 Hours:</strong> 50% cancellation fee may apply</li>
+                        <li><strong>No Show:</strong> Full consultation fee may be charged</li>
+                        <li><strong>Emergency Situations:</strong> Special consideration given with proper documentation</li>
+                    </ul>
+
+                    <p><strong>How to Cancel:</strong></p>
+                    <ul>
+                        <li>Call us directly at our hospital numbers</li>
+                        <li>Send a WhatsApp message to our official number</li>
+                        <li>Email us at saraswatieyecarecentre@gmail.com</li>
+                        <li>Use our online appointment portal if available</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Refund Policy Section -->
+            <div class="policy-section slide-in-left">
+                <div class="policy-header" onclick="togglePolicy(this)">
+                    <h3><i class="fas fa-money-bill-wave"></i> Refund Policy</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="policy-content">
+                    <p>Our refund policy ensures that you receive fair treatment in all financial transactions:</p>
+                    
+                    <ul>
+                        <li><strong>Pre-paid Services:</strong> Full refund if cancelled 24+ hours before appointment</li>
+                        <li><strong>Partial Refunds:</strong> Available based on cancellation timing and service type</li>
+                        <li><strong>Processing Time:</strong> Refunds processed within 7-14 business days</li>
+                        <li><strong>Refund Methods:</strong> Same method as original payment (cash, card, online)</li>
+                        <li><strong>Documentation:</strong> Receipt and cancellation confirmation required</li>
+                    </ul>
+
+                    <p><strong>Non-Refundable Items:</strong></p>
+                    <ul>
+                        <li>Completed diagnostic tests and reports</li>
+                        <li>Used medications and supplies</li>
+                        <li>Completed consultation sessions</li>
+                        <li>Administrative fees</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Surgery Cancellation Section -->
+            <div class="policy-section slide-in-right">
+                <div class="policy-header" onclick="togglePolicy(this)">
+                    <h3><i class="fas fa-user-md"></i> Surgery & Procedure Cancellation</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="policy-content">
+                    <p>Special considerations apply for surgical procedures and major treatments:</p>
+                    
+                    <ul>
+                        <li><strong>7+ Days Notice:</strong> Full refund of advance payments</li>
+                        <li><strong>3-7 Days Notice:</strong> 80% refund of advance payments</li>
+                        <li><strong>1-3 Days Notice:</strong> 60% refund of advance payments</li>
+                        <li><strong>Less than 24 Hours:</strong> 40% refund of advance payments</li>
+                        <li><strong>Medical Emergencies:</strong> Full refund with medical certificate</li>
+                    </ul>
+
+                    <p><strong>Important Notes:</strong></p>
+                    <ul>
+                        <li>Pre-operative tests and consultations are non-refundable</li>
+                        <li>Hospital stay charges apply if cancelled on the day of admission</li>
+                        <li>Insurance claims may affect refund amounts</li>   
+                        <li>Rescheduling is preferred over cancellation when possible</li>  
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Important Notice -->
+            <div class="important-notice slide-in-left">
+                <h3><i class="fas fa-exclamation-triangle"></i> Important Notice</h3>
+                <ul>
+                    <li>All cancellation requests must be made in writing or through official channels</li>
+                    <li>Refund processing time may vary based on payment method and bank processing</li>
+                    <li>Administrative fees of ₹50 may apply for processing cancellations</li>
+                    <li>In case of disputes, hospital management's decision will be final</li>
+                    <li>This policy is subject to change with prior notice to patients</li>
+                </ul>
+            </div>
+
+            <!-- Contact Section -->
+            <div class="contact-section slide-in-right">
+                <h3><i class="fas fa-phone-alt"></i> Need Help? Contact Us</h3>
+                <p>Our team is here to assist you with any questions about our cancellation and refund policies.</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <h4>Phone Numbers</h4>
+                        <p>+91 97292-36700</p>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <h4>WhatsApp</h4>
+                        <p>+91 97292-36700<br>24/7 Support</p>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <h4>Email</h4>
+                        <p>saraswatieyecarecentre@gmail.com</p>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <h4>Office Hours</h4>
+                        <p>Mon-Sat: 9:00 AM - 5:00 PM<br>Sunday: Closed</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Back to Home Button -->
+            <div class="back-home">
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-section about">
+                    <div class="footer-logo">
+                        <img src="assets/image/sarsawati__logo_21.png" alt="Saraswati Eye Care Centre Logo">
+                        <div>
+                            <h3 style="font-family: 'Bank Gothic', sans-serif; font-weight: bold;">Saraswati <span class="eye">👁</span></h3>
+                            <p style="font-family: Arial, sans-serif;">EYE CARE CENTRE</p>
+                        </div>
+                    </div>
+                    <p class="about-text">Saraswati Eye Care Centre, established in 2010, is committed to providing the best eye care services with advanced technology and experienced professionals.</p>
+                </div>
+
+                <div class="footer-section services">
+                    <h3>Our Services</h3>
+                    <ul>
+                        <li><i class="fa fa-check"></i> Eye Examination</li>
+                        <li><i class="fa fa-check"></i> Cataract Services</li>
+                        <li><i class="fa fa-check"></i> Retina Services</li>
+                        <li><i class="fa fa-check"></i> Glaucoma Treatment</li>
+                        <li><i class="fa fa-check"></i> Pediatric Ophthalmology</li>
+                        <li><i class="fa fa-check"></i> Squint Services</li>
+                        <li><i class="fa fa-check"></i> Branded Optical Shop</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html"><i class="fa fa-angle-right"></i> Home</a></li>
+                        <li><a href="about.html"><i class="fa fa-angle-right"></i> About Us</a></li>
+                        <li><a href="services.html"><i class="fa fa-angle-right"></i> Services</a></li>
+                        <li><a href="gallery.html"><i class="fa fa-angle-right"></i> Gallery</a></li>
+                        <li><a href="contact.html"><i class="fa fa-angle-right"></i> Contact</a></li>
+                         <li><a href="cancellation-refund.html"><i class="fa fa-angle-right"></i> Cancellation-refund</a></li>
+                        <li><a href="terms-conditions.html"><i class="fa fa-angle-right"></i> Terms of use</a></li>
+                        <li><a href="privacy-policy.html"><i class="fa fa-angle-right"></i>Privacy Policy</a></li>
+                        <li><a href="shipping-delivery.html"><i class="fa fa-angle-right"></i>Shipping & Delivery</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section social">
+                    <h3>Connect With Us</h3>
+                    <div class="social-icons">
+                        <a href="https://www.youtube.com/channel/UC20N0oFtFyMSQimvvfKUFzA" class="social-icon youtube-icon">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://www.facebook.com/people/Saraswati-Eye-care-And-Retina-Centre/100057587073474/# " class="social-icon facebook-icon">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://www.instagram.com/saraswatieyecarecentre/" class="social-icon instagram-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                    <div class="newsletter">
+                        <h4>Subscribe to Newsletter</h4>
+                        <form class="newsletter-form" id="newsletterForm">
+                            <div class="input-group">
+                                <input type="email" placeholder="Enter your email" required>
+                                <button type="submit">
+                                    <i class="fa fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom-section">
+                <div class="contact-map-wrapper">
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        <div class="contact">
+                            <p><i class="fa fa-phone"></i> +91 97292-36700</p>
+                            <p><i class="fa fa-envelope"></i> saraswatieyecarecentre@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="map-section">
+                        <h3>Our Location</h3>
+                        <div class="map-container">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d13915.68726212107!2d76.325329!3d29.313969000000004!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391204530f997803%3A0xcfaa462e2c2ba3c1!2sSaraswati%20Eye%20Care%20and%20Retina%20Centre!5e0!3m2!1sen!2sin!4v1746867451317!5m2!1sen!2sin" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Saraswati Eye Care Centre. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/919729236700" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="assets/js/script.js"></script>
+    <script>
+        // Toggle policy sections
+        function togglePolicy(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('i:last-child');
+            
+            // Close all other sections
+            document.querySelectorAll('.policy-content').forEach(section => {
+                if (section !== content) {
+                    section.classList.remove('active');
+                    section.previousElementSibling.classList.remove('active');
+                }
+            });
+            
+            // Toggle current section
+            content.classList.toggle('active');
+            header.classList.toggle('active');
+        }
+
+        // Add animation delays for staggered entrance
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right');
+            
+            elements.forEach((element, index) => {
+                element.style.animationDelay = `${index * 0.2}s`;
+            });
+
+            // Add scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all policy sections
+            document.querySelectorAll('.policy-section').forEach(section => {
+                observer.observe(section);
+            });
+        });
+
+        // Add hover effects for contact items
+        document.querySelectorAll('.contact-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Saraswati Eye Care Centre</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link href="https://fonts.cdnfonts.com/css/bank-gothic" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://use.fontawesome.com/releases/v5.15.4/js/all.js" defer></script>
+  <link rel="icon" href="assets/image/logoooooooooooooo.png">
+  <style>
+
+    /* Mobile Navigation Styles */
+     .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: #7157A0;
+      cursor: pointer;
+      padding: 0.5rem;
+      margin-left: auto;
+    } 
+
+    .close-menu {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: white;
+      cursor: pointer;
+      padding: 0.5rem;
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .logo-nav {
+        justify-content: space-between;
+        padding: 1rem;
+        position: relative;
+      }
+
+      .menu-toggle {
+        display: block;
+        position: absolute;
+        right: 1rem;
+        top: 0.5rem;
+       } 
+
+      #mainNav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background: #7157A0;
+        padding: 4rem 2rem 2rem;
+        transition: right 0.3s ease;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        overflow-y: auto;
+      }
+
+      #mainNav.active {
+        right: 0;
+      }
+
+      #mainNav a {
+        color: white;
+        font-size: 1.1rem;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        display: block;
+        width: 100%;
+      }
+
+      .close-menu {
+        display: block;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .menu-toggle {
+        right: 0.5rem;
+        top: 0.3rem;
+      }
+
+      #mainNav {
+        width: 100%;
+        max-width: none;
+      }
+    }
+
+    .highlight-retina {
+      background: #fff3cd;
+      color: #856404;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+    .designation {
+      color: #FFD600;
+      font-weight: bold;
+      margin-top: 0.3em;
+      margin-bottom: 0.3em;
+      font-size: 1.1em;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="top-bar">
+      <div class="contact-info">
+        <span><i class="fa fa-envelope"></i> saraswatieyecarecentre@gmail.com</span>
+        <span class="divider">|</span>
+        <span><i class="fa fa-phone"></i> +91 97292-36700</span>
+      </div>
+      <div class="social-icons">
+        <a href="https://www.youtube.com/channel/UC20N0oFtFyMSQimvvfKUFzA" class="social-icon youtube-icon">
+          <i class="fab fa-youtube"></i>
+        </a>
+        <a href="https://www.facebook.com/people/Saraswati-Eye-care-And-Retina-Centre/100057587073474/# " class="social-icon facebook-icon">
+          <i class="fab fa-facebook"></i>
+        </a>
+        <a href="https://www.instagram.com/saraswatieyecarecentre/" class="social-icon instagram-icon">
+          <i class="fab fa-instagram"></i>
+        </a>
+      </div>
+      <div class="top-right-buttons">
+        <a href="appointment.html" class="appointment-btn"><i class="fa fa-bell"></i> Appointment</a>
+      </div>
+    </div>
+
+    <div class="logo-nav">
+      <div class="logo">
+        <img src="assets/image/sarsawati__logo_21.png" alt="Saraswati Eye Care Centre Logo" />
+        <!-- <div class="logo-text">
+          <h1>Saraswati <span class="eye">👁</span></h1>
+          <p>EYE CARE CENTRE</p>
+        </div> -->
+      </div>
+      <button class="menu-toggle" id="menuToggle"><i class="fa fa-bars"></i></button>
+
+      <nav id="mainNav">
+        <button class="close-menu" id="closeMenu"><i class="fa fa-times"></i></button>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="services.html">Services</a>
+        <a href="carrer.html">Carrer</a>
+        <a href = "equipment.html">Equipments</a>
+        <a href="empanelment.html">Empanelment</a>
+        <a href="contact.html">Contact us</a>
+      </nav>
+    </div>
+    <div class="scroll-indicator"></div>
+  </header>
+
+
+
+
+
+  <div class="fullscreen-slider">
+    <!-- <img src="assets/image/Saraswati machinesf1.jpg" class="slider-img active" alt="Slide 1"> -->
+     <img src="assets/image/fullslide1.jpg" class="slider-img active" alt="Slide 1">
+    <img src="assets/image/front11.JPG" class="slider-img" alt="Slide 2">
+    <img src="assets/image/15years.jpg" class="slider-img" alt="Slide 3">
+    <img src="assets/image/front1234.jpg" class="slider-img" alt="Slide 4">
+    
+    <!-- Navigation Arrows -->
+    <!-- <button class="slider-nav prev" onclick="prevSlide()">‹</button>
+    <button class="slider-nav next" onclick="nextSlide()">›</button> -->
+    
+    <!-- Navigation Indicators -->
+    <div class="slider-indicators">
+      <div class="slider-indicator active" onclick="goToSlide(0)"></div>
+      <div class="slider-indicator" onclick="goToSlide(1)"></div>
+      <div class="slider-indicator" onclick="goToSlide(2)"></div>
+      <div class="slider-indicator" onclick="goToSlide(3)"></div>
+    </div>
+  </div>
+
+
+
+
+
+
+  <!-- Space to prevent content from being hidden behind the slider -->
+  <!-- <div class="fullscreen-slider-spacer"></div> -->
+
+
+
+ <section class="hero-section3"> 
+     <div class="container3">
+       <h1>Saraswati Eye Care Centre</h1>
+       <h2>Leading NABH-Certified Super-Speciality Eye Hospital in Jind</h2>
+       <p class="intro3">
+         Saraswati Eye Care Centre is the most trusted and highest-rated eye hospital in Jind, Haryana —
+         as reflected in our Google reviews and patient satisfaction. We take pride in being the first
+         NABH-certified eye care hospital in District Jind, offering comprehensive, ethical, and technology-driven eye care services under one roof.
+       </p>
+       <p class="founder3">
+         Founded by <strong>Dr. Rajesh Garg</strong>, a renowned anterior segment surgeon and expert in customized cataract surgery,
+         the hospital has grown from a small clinic into a state-of-the-art super-speciality eye centre,
+         serving thousands of patients with compassion and precision.
+       </p>
+
+       <div class="vision-box3">
+         <h3>Our Vision</h3>
+         <p>To provide world-class, affordable, and comprehensive eye care services to all, and to become a leading name in super-speciality ophthalmology across North India.</p>
+       </div>
+     </div>
+   </section>
+
+
+
+
+
+
+  <section class="doctor-section">
+    <h1 class="section-title">OUR DOCTORS</h1>
+      <div class="doctor-cards">
+        <div class="card" onclick="openModal(0)">
+          <img src="assets/image/sarswati_rajesh.png" alt="Dr. Rajesh Garg" />
+          <div class="card-content">
+            <h2>Dr. Rajesh Garg</h2>
+            <p class="designation">Founder & Chairman</p>
+          </div>
+          <div class="card-footer">
+            <button>View Profile</button>
+          </div>
+        </div>
+
+        <div class="card" onclick="openModal(1)">
+          <img src="assets/image/Saraswati DR Ajay Garg[1].png" alt="Dr. Ajay Garg" />
+          <div class="card-content">
+            <h2>Dr. Ajay Garg</h2>
+            <p class="designation">Retina & Vitreous Specialist</p>
+          </div>
+          <div class="card-footer">
+            <button>View Profile</button>
+          </div>
+        </div>
+
+        <div class="card" onclick="openModal(2)">
+          <img src="assets/image/Saraswati DR Khushboo Gupta[1].png" alt="Dr. Khushboo Gupta" />
+          <div class="card-content">
+            <h2>Dr. Khushboo Gupta</h2>
+            <p class="designation">Pediatric Ophthalmologist</p>
+          </div>
+          <div class="card-footer">
+            <button>View Profile</button>
+          </div>
+        </div>
+
+        <div class="card" onclick="openModal(3)">
+          <img src="assets/image/kamalgarg.png" alt="Dr. Kamal Garg" />
+          <div class="card-content">
+            <h2>Dr. Kamal Garg</h2>
+            <p class="designation">Glaucoma Specialist</p>
+          </div>
+          <div class="card-footer">
+            <button>View Profile</button>
+          </div>
+        </div>
+
+        <div class="card" onclick="openModal(4)">
+          <img src="assets/image/dryogendergupt.png" alt="Dr. Yogendra Gupta" />
+          <div class="card-content">
+            <h2>Dr. Yogendra Gupta</h2>
+            <p class="designation">Anaesthesiologist</p>
+          </div>
+          <div class="card-footer">
+            <button>View Profile</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <span onclick="closeModal()" class="close">&times;</span>
+        <div id="modal-body"></div>
+      </div>
+    </div> 
+
+
+
+
+
+
+  <section class="services-section">
+      <h2 class="section-title">SERVICES-WE OFFER</h2>
+      <div class="services-container">
+        <div class="service-box top-left">
+          <img src="assets/image/cataract.png" alt="Cataract">
+          <h3>Cataract Services</h3>
+          <p>Cataract is a cloudiness or opacity of the eye's natural clear lens.<br><a href=" # " onclick="openServiceModal('cataract'); return false;">Read More... </a></p>
+        </div>
+        <div class="service-box mid-left">
+          <img src="assets/image/vitreoetinal Services.jpg" alt="Vitreoretinal">
+          <h3>Vitreoretinal Service</h3>
+          <p>Vitrectomy for retinal detachments, epiretinal membrane, macular hole, vitreomacular...<br><span class="highlight-retina">Early detection and treatment are crucial for preserving vision in retinal conditions.</span> <br><a href=" # " onclick="openServiceModal('vitreoretinal'); return false;">Read More... </a></p>
+        </div>
+        <div class="service-box bottom-left">
+          <img src="assets/image/MyphiaClinic.png" alt="Refractive">
+          <h3>Myopia Clinic</h3>
+          <p>Myopia clinic specializes in diagnosing, treating, and managing myopia, also known as nearsightedness<br><a href=" # " onclick="openServiceModal('refractive'); return false;">Read More.. </a></p>
+        </div>
+
+        <div class="service-box top-right">
+          <img src="assets/image/glaucoma.jpg" alt="Glaucoma">
+          <h3>Glaucoma</h3>
+          <p>Serious eye disease caused by increased fluid pressure within.<br><a href=" # " onclick="openServiceModal('glaucoma'); return false;">Read More... </a></p>
+        </div>
+        <div class="service-box mid-right">
+          <img src="assets/image/Pediatric.png" alt="Pediatric">
+          <h3>Pediatric Service</h3>
+          <p>Diagnosis and management of pediatric eye disorders like refractive error.<br><a href=" # " onclick="openServiceModal('pediatric'); return false;">Read More... </a></p>
+        </div>
+        <div class="service-box bottom-right">
+          <img src="assets/image/ocular.png" alt="Uveitis">
+          <h3>Uveitis and Ocular Immunology</h3>
+          <p>The Uveitis & Ocular Immunology Service provides multidisciplinary... <br><a href=" # " onclick="openServiceModal('uveitis'); return false;">Read More... </a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Details Modal -->
+    <div id="serviceModal" class="modal">
+      <div class="modal-content service-modal-content">
+        <span onclick="closeServiceModal()" class="close">&times;</span>
+        <div id="serviceModalBody"></div>
+      </div>
+    </div>
+
+   
+
+    <section class="media-section">
+      <div class="container">
+        <h2>Our Media Gallery</h2>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="assets/image/front11.JPG" alt="Hospital Building" loading="lazy" width="400" height="300" />
+            <div class="gallery-overlay">
+              <h3>Saraswati Eye Care Centre</h3>
+              <p>Our Modern Healthcare Facility</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/image/fronteView1.jpg" alt="Hospital View" loading="lazy" width="400" height="300" />
+            <div class="gallery-overlay">
+              <h3>Hospital View</h3>
+              <p>State-of-the-art Infrastructure</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/image/AdvancedMachine.jpg" alt="Medical Equipment" loading="lazy" width="400" height="300" />
+            <div class="gallery-overlay">
+              <h3>Advanced Equipment</h3>
+              <p>Latest Medical Technology</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/image/media4.png" alt="Medical Facilities" loading="lazy" width="400" height="300" />
+            <div class="gallery-overlay">
+              <h3>Medical Facilities</h3>
+              <p>Modern Healthcare Infrastructure</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/image/media5.png" alt="Patient Care" loading="lazy" width="400" height="300" />
+            <div class="gallery-overlay">
+            <h3>Advanced Equipment</h3>
+              <p>Latest Medical Technology</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/image/media6.png" alt="Medical Consultation" loading="lazy" width="400" height="300" />
+            <div class="gallery-overlay">
+              <h3>Laboratory Area</h3>
+             
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/image/media7.png" alt="Hospital Services" loading="lazy" width="400" height="300" />
+            <div class="gallery-overlay">
+              <h3>Patient Waiting Area</h3>
+              <p>Comfortable Seating & Reception</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/image/media8.png" alt="Medical Facilities" loading="lazy" width="400" height="300" />
+            <div class="gallery-overlay">
+              <h3>Medical Facilities</h3>
+              <p>Modern Healthcare Infrastructure</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/image/media9.png" alt="Emergency Care" loading="lazy" width="400" height="300" />
+            <div class="gallery-overlay">
+               <h3>Patient Care</h3>
+              <p>Comfortable Patient Experience</p>
+            </div>
+          </div>
+
+
+           <div class="gallery-item">
+            <img src="assets/image/Reception.png" alt="Hospital Services" loading="lazy" width="400" height="300" />
+            <div class="gallery-overlay">
+              <h3>Nursing Station</h3>
+             
+            </div>
+          </div>
+
+
+           <div class="gallery-item">
+            <img src="assets/image/glasses.png" alt="Hospital Services" loading="lazy" width="400" height="300" />
+            <div class="gallery-overlay">
+            <h3>Optical Shop</h3>
+              
+
+
+            </div>
+          </div>
+
+
+          
+
+
+        </div>
+      </div>
+    </section>
+
+    
+
+    <div id="imageModal" class="modal">
+      <span class="close-modal" onclick="closeImageModal()">&times;</span>
+      <img class="modal-content" id="modalImage">
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+  <section class="why-choose-us-layout-section">
+    <div class="why-choose-us-container-two-col">
+      <div class="why-choose-us-left-col">
+        <h2>WHY CHOOSE US?</h2>
+        <img src="assets/image/whyChooseUs.png" alt="Character Representing Choice" class="character-image">
+        <!-- <div class="arrow-graphics">
+           <img src="assets/image/arrow1.png" alt="Arrow 1">
+           <img src="assets/image/arrow2.png" alt="Arrow 2">
+        </div> -->
+        </div>
+      <div class="why-choose-us-right-col">
+        <div class="diagram-container">
+          <div class="center-eye-wrapper">
+            <img src="assets/image/eye.png" alt="Central Eye Graphic" class="diagram-eye">
+        </div>
+          <div class="diagram-points-wrapper">
+
+            <!-- Point 1: Over 15 yrs of experience -->
+            <a href="empanelment.html" class="diagram-point point-experience">
+              <div class="icon-circle"><img src="assets/image/CashelssLOGO.png" alt="NABH Logo"></div>
+              <p>Empanelment</p>
+            </a>
+
+            <!-- Point 2: NABH Accredited -->
+            <a href="assets/image/nabhLOGO.png" class="diagram-point point-nabh" onclick="openImageModal(this.href); return false;">
+              <div class="icon-circle"><img src="assets/image/nabhLOGO.png" alt="NABH Logo"></div>
+              <p>NABH-Certified</p>
+            </a>
+
+            <!-- Point 3: First Eye hospital... -->
+            <a href="equipment.html" class="diagram-point point-hospital">
+              <div class="icon-circle"><img src="assets/image/Saraswati_machines[1].jpg" alt="NABH Logo"></div>
+              <p>Advanced Technology & Equipment</p>
+            </a>
+
+            <!-- Point 5: over 65,000+ happy patients -->
+            <a href="services.html" class="diagram-point point-patients">
+              <div class="icon-circle"><img src="assets/image/eyeLaserLOGO.png" alt="NABH Logo"></div>
+              <p>Eye Lasers & Injections</p>
+            </a>
+
+            <!-- New Point 6: Super-Speciality Team -->
+            <a href="# " class="diagram-point point-team" onclick="openTeamModal(); return false;">
+              <div class="icon-circle"><i class="fas fa-user-md"></i></div>
+              <p>Super-Speciality Team of Experts</p>
+            </a>
+
+            <!-- New Point 7: Ethical Practice -->
+            <a href=" # " class="diagram-point point-ethical" onclick="openEthicalModal(); return false;">
+              <div class="icon-circle"><i class="fas fa-handshake"></i></div>
+              <p>Ethical Practice & Patient-Centered Care</p>
+            </a>
+
+            <!-- New Point 8: Local Trust -->
+            <a href=" # " class="diagram-point point-trust" onclick="openTrustModal(); return false;">
+              <div class="icon-circle"><i class="fas fa-globe"></i></div>
+              <p>Local Trust. Global Standards.</p>
+            </a>
+
+        </div>
+      </div>
+          </div>
+    </div>
+  </section>
+
+
+
+  <section class="google-reviews-section">
+      <h2 class="reviews-title">What Our Patients Say on Google</h2>
+      <div class="reviews-container">
+        <div class="google-reviews">
+          <div class="reviews-content-wrapper">
+            <a href="assets/image/Review Videos .mp4" class="see-video-link">See our video</a>
+            <div class="reviews-stats">
+              <div class="stat-item">
+                <div class="stat-number">100,000+</div>
+                <div class="stat-label">Happy Patients</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Years of Experience</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">1000+</div>
+                <div class="stat-label">
+                  <a href="https://g.page/r/CcGjKywuRqrPEAE/review" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;cursor:pointer;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">
+                    Google Reviews
+                  </a>
+                </div>
+              </div>
+            </div>
+            <a href="https://g.page/r/CcGjKywuRqrPEAE/review" class="leave-review-link">Leave a Review</a> <!-- Add your Google Review link here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+   <section class="google-review-slider-section">
+       <h2 class="review-slider-title">Patient Testimonials</h2>
+       <div class="review-slider-container">
+         <div class="review-slider-track">
+           
+           <!-- Review Card 1 -->
+           <a href="https://www.google.com/maps/place/Saraswati+Eye+Care+and+Retina+Centre/@29.313969,76.325329,17z/data=!4m8!3m7!1s0x391204530f997803:0xcfaa462e2c2ba3c1!8m2!3d29.313969!4d76.325329!9m1!1b1!16s%2Fg%2F11c5m8j9yq?entry=ttu#lrd=0x391204530f997803:0xcfaa462e2c2ba3c1,1" class="review-card-google" target="_blank">
+             <div class="review-header">
+               <div class="reviewer-info">
+                 <h4>Himantika Choudhary</h4>
+                 <p>2 months ago</p>
+               </div>
+             </div>
+             <div class="review-rating">★★★★★</div>
+             <div class="review-text">
+               It has been great experience with Saraswati Eye Care Centre. My father had his cataract surgery with FLACS with monofocal IOL lens for both eyes. The staff is well-behaved and the doctors are very experienced. The hospital is very clean and well-maintained. Dr. Rajesh Garg is an excellent surgeon and very caring. Highly recommended!
+             </div>
+           </a>
+
+           <!-- Review Card 2 -->
+           <a href="https://www.google.com/maps/place/Saraswati+Eye+Care+and+Retina+Centre/@29.313969,76.325329,17z/data=!4m8!3m7!1s0x391204530f997803:0xcfaa462e2c2ba3c1!8m2!3d29.313969!4d76.325329!9m1!1b1!16s%2Fg%2F11c5m8j9yq?entry=ttu#lrd=0x391204530f997803:0xcfaa462e2c2ba3c1,2" class="review-card-google" target="_blank">
+             <div class="review-header">
+               <div class="reviewer-info">
+                 <h4>Anjali Sharma</h4>
+                 <p>3 months ago</p>
+               </div>
+             </div>
+             <div class="review-rating">★★★★★</div>
+             <div class="review-text">
+               Excellent care and service at Saraswati Eye Care Centre. The doctors are highly skilled and the staff is very supportive. My vision has improved significantly after the treatment. The hospital has state-of-the-art equipment and the doctors take time to explain everything in detail. Highly recommended for all eye problems.
+             </div>
+           </a>
+
+           <!-- Review Card 3 -->
+           <a href="https://www.google.com/maps/place/Saraswati+Eye+Care+and+Retina+Centre/@29.313969,76.325329,17z/data=!4m8!3m7!1s0x391204530f997803:0xcfaa462e2c2ba3c1!8m2!3d29.313969!4d76.325329!9m1!1b1!16s%2Fg%2F11c5m8j9yq?entry=ttu#lrd=0x391204530f997803:0xcfaa462e2c2ba3c1,3" class="review-card-google" target="_blank">
+             <div class="review-header">
+               <div class="reviewer-info">
+                 <h4>Rahul Kumar</h4>
+                 <p>4 months ago</p>
+               </div>
+             </div>
+             <div class="review-rating">★★★★★</div>
+             <div class="review-text">
+               The facilities are top-notch and the doctors are very professional. I had a great experience here. They explained everything clearly and made me feel comfortable throughout the process. The staff is very helpful and the waiting time is minimal. Thank you for the excellent service!
+             </div>
+           </a>
+
+           <!-- Review Card 4 -->
+           <a href="https://www.google.com/maps/place/Saraswati+Eye+Care+and+Retina+Centre/@29.313969,76.325329,17z/data=!4m8!3m7!1s0x391204530f997803:0xcfaa462e2c2ba3c1!8m2!3d29.313969!4d76.325329!9m1!1b1!16s%2Fg%2F11c5m8j9yq?entry=ttu#lrd=0x391204530f997803:0xcfaa462e2c2ba3c1,4" class="review-card-google" target="_blank">
+             <div class="review-header">
+               <div class="reviewer-info">
+                 <h4>Priya Singh</h4>
+                 <p>5 months ago</p>
+               </div>
+             </div>
+             <div class="review-rating">★★★★★</div>
+             <div class="review-text">
+               Very happy with the treatment for my child's eye issue. Dr. Khushboo Gupta is amazing with kids and very knowledgeable. The staff was also very helpful and made the visit easy for us. The pediatric section is well-equipped and child-friendly. Highly recommend for children's eye care.
+             </div>
+           </a>
+
+           <!-- Review Card 5 -->
+           <a href="https://www.google.com/maps/place/Saraswati+Eye+Care+and+Retina+Centre/@29.313969,76.325329,17z/data=!4m8!3m7!1s0x391204530f997803:0xcfaa462e2c2ba3c1!8m2!3d29.313969!4d76.325329!9m1!1b1!16s%2Fg%2F11c5m8j9yq?entry=ttu#lrd=0x391204530f997803:0xcfaa462e2c2ba3c1,5" class="review-card-google" target="_blank">
+             <div class="review-header">
+               <div class="reviewer-info">
+                 <h4>Sanjay Verma</h4>
+                 <p>6 months ago</p>
+               </div>
+             </div>
+             <div class="review-rating">★★★★★</div>
+             <div class="review-text">
+               Had my retina checked by Dr. Ajay Garg. He is a true expert in his field. The technology used is very advanced, and the examination was thorough. I feel confident in their care. The hospital is very clean and well-organized. The staff is professional and caring.
+             </div>
+           </a>
+         </div>
+          <button class="review-slider-nav prev">
+            <i class="fa fa-chevron-left"></i>
+          </button>
+          <button class="review-slider-nav next">
+            <i class="fa fa-chevron-right"></i>
+          </button>
+       </div>
+    </section>
+
+  <div id="imageModal" class="modal">
+    <span class="close-modal" onclick="closeImageModal()">&times;</span>
+    <img class="modal-content" id="modalImage">
+  </div>
+
+   <!-- Modal for Doctor Profiles -->
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <span onclick="closeModal()" class="close">&times;</span>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+
+
+
+
+
+    <!-- <section class="video-gallery">
+      <div class="video-gallery-header">
+        <h1>Our Video Gallery</h1> 
+        <p>Explore our collection of informative and educational videos about eye care and treatments</p>
+      </div>
+      
+      <div class="video-gallery-grid">
+        <div class="video-card">
+          <div class="video-container">
+            <video controls width="100%">
+              <source src="assets/image/video.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div class="video-info">
+            <h3>Welcome to Saraswati Eye Care Centre</h3>
+            <p>Take a virtual tour of our state-of-the-art facility and meet our expert team</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-container">
+            <video controls width="100%">
+              <source src="assets/image/video123.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div class="video-info">
+            <h3>Our Advanced Technology</h3>
+            <p>Discover the cutting-edge equipment and technology we use for precise eye care</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-container">
+            <video controls width="100%">
+              <source src="assets/image/Review Videos .mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div class="video-info">
+            <h3>Patient Success Stories</h3>
+            <p>Hear from our patients about their journey to better vision with us</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-gallery-footer">
+        <a href="video.html" class="see-more-videos-btn">
+          <span>See More Videos</span>
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </section> -->
+
+
+   <div class="blog-container">
+    <h2 class="blog-title">DOCTOR'S BLOG</h2>
+    <div class="blog-track">
+      <div class="blog-card">
+        <img src="assets/image/blog1.png" alt="Blog 1">
+        <div class="blog-content">
+          <h3>How to Manage Dry Eyes in Air-Conditioned Environments During Summer</h3>
+          <p>Learn effective strategies to prevent and manage dry eyes in air-conditioned spaces.. </p>
+          <a href="blog-dry-eyes.html" class="read-more-btn">Read More</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <img src="assets/image/blog2.png" alt="Blog 2">
+        <div class="blog-content">
+          <h3>Myopia in Children: Causes, Signs & How to Prevent It</h3>
+          <p>Understanding childhood myopia, its causes, early signs, and effective prevention methods... </p>
+          <a href="blog-myopia.html" class="read-more-btn">Read More</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <img src="assets/image/Blog4.png" alt="Blog 3">
+        <div class="blog-content">
+          <h3>Benefits of Premium Intraocular Lenses (IOLs): Are They Right for You?</h3>
+          <p>Explore the advantages of premium IOLs and determine if they're the right choice for your vision... </p>
+          <a href="blog-premium-iols.html" class="read-more-btn">Read More</a>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <img src="assets/image/Blog5.png" alt="Blog 4">
+        <div class="blog-content">
+          <h3>Topical vs Injection Anaesthesia in Cataract Surgery: What is Safer?</h3>
+          <p>Comparing different anesthesia methods in cataract surgery and their safety profiles... </p>
+          <a href="blog-anaesthesia.html" class="read-more-btn">Read More</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+
+
+
+
+
+    
+
+
+
+
+  <section class="cta-section">
+    <div class="cta-content">
+        <h2>Ready to Experience Better Vision?</h2>
+        <p>Book your appointment today and take the first step towards clearer vision with our expert eye care services.</p>
+        <div class="cta-buttons">
+            <a href="appointment.html" class="cta-button cta-primary">Book Appointment</a>
+            <a href="contact.html" class="cta-button cta-secondary">Contact Us</a>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+  <section class="commit-section">
+      <div class="commit-content">
+        <h2>
+          WE COMMIT TO DELIVER <span class="highlight">QUALITY EYE CARE</span>
+        </h2>
+        <p class="commit-desc">
+          BOOK an appointment today to get expert advice and treatment to your eye problems.
+        </p>
+      </div>
+      <div class="commit-action">
+        <button class="commit-btn" onclick="contactUs()">CONTACT US</button>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-main">
+          <div class="footer-section about">
+            <div class="footer-logo">
+              <img src="assets/image/sarsawati__logo_21.png" alt="Saraswati Eye Care Centre Logo">
+              <div>
+                <h3 style="font-family: 'Bank Gothic', sans-serif; font-weight: bold;">Saraswati <span class="eye">👁</span></h3>
+                <p style="font-family: Arial, sans-serif;">EYE CARE CENTRE</p>
+              </div>
+            </div>
+            <p class="about-text">Saraswati Eye Care Centre, established in 2010, is committed to providing the best eye care services with advanced technology and experienced professionals.</p>
+          </div>
+
+          <div class="footer-section services">
+            <h3>Our Services</h3>
+            <ul>
+              <li><i class="fa fa-check"></i> Eye Examination</li>
+              <li><i class="fa fa-check"></i> Cataract Services</li>
+              <li><i class="fa fa-check"></i> Retina Services</li>
+              <li><i class="fa fa-check"></i> Glaucoma Treatment</li>
+              <li><i class="fa fa-check"></i> Pediatric Ophthalmology</li>
+              <li><i class="fa fa-check"></i> Squint Services</li>
+              <li><i class="fa fa-check"></i>  Branded Optical Shop </li>
+
+            </ul>
+          </div>
+
+          <div class="footer-section links">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="index.html"><i class="fa fa-angle-right"></i> Home</a></li>
+              <li><a href="about.html"><i class="fa fa-angle-right"></i> About Us</a></li>
+              <li><a href="services.html"><i class="fa fa-angle-right"></i> Services</a></li>
+              <li><a href="gallery.html"><i class="fa fa-angle-right"></i> Gallery</a></li>
+              <li><a href="contact.html"><i class="fa fa-angle-right"></i> Contact</a></li>
+              <li><a href="cancellation-refund.html"><i class="fa fa-angle-right"></i> Cancellation-refund</a></li>
+              <li><a href="terms-conditions.html"><i class="fa fa-angle-right"></i> Terms of use</a></li>
+              <li><a href="privacy-policy.html"><i class="fa fa-angle-right"></i>Privacy Policy</a></li>
+              <li><a href="shipping-delivery.html"><i class="fa fa-angle-right"></i>Shipping & Delivery</a></li>
+              
+
+
+            </ul>
+          </div>
+
+          <div class="footer-section social">
+            <h3>Connect With Us</h3>
+            <div class="social-icons">
+              <a href="https://www.youtube.com/channel/UC20N0oFtFyMSQimvvfKUFzA" class="social-icon youtube-icon">
+                <i class="fab fa-youtube"></i>
+              </a>
+              <a href="https://www.facebook.com/people/Saraswati-Eye-care-And-Retina-Centre/100057587073474/# " class="social-icon facebook-icon">
+                <i class="fab fa-facebook"></i>
+              </a>
+              <a href="https://www.instagram.com/saraswatieyecarecentre/" class="social-icon instagram-icon">
+                <i class="fab fa-instagram"></i>
+              </a>
+            </div>
+            <div class="newsletter">
+              <h4>Subscribe to Newsletter</h4>
+              <form class="newsletter-form" id="newsletterForm">
+                <div class="input-group">
+                  <input type="email" placeholder="Enter your email" required>
+                  <button type="submit">
+                    <i class="fa fa-paper-plane"></i>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom-section">
+          <div class="contact-map-wrapper">
+            <div class="contact-info">
+              <h3>Contact Information</h3>
+              <div class="contact">
+                <p><i class="fa fa-phone"></i> +91 97292-36700</p>
+                <p><i class="fa fa-envelope"></i> saraswatieyecarecentre@gmail.com</p>
+              </div>
+            </div>
+            <div class="map-section">
+              <h3>Our Location</h3>
+              <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d13915.68726212107!2d76.325329!3d29.313969000000004!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391204530f997803%3A0xcfaa462e2c2ba3c1!2sSaraswati%20Eye%20Care%20and%20Retina%20Centre!5e0!3m2!1sen!2sin!4v1746867451317!5m2!1sen!2sin" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+ 
+
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 Saraswati Eye Care Centre. All rights reserved.</p>
+      </div>
+    </footer>
+
+
+
+
+   <a href="https://wa.me/919729236700" class="whatsapp-btn" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+
+ <script src="assets/js/script.js"></script>
+
+
+</body>
+</html>
+
+
+
+

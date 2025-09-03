@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Booking Failed - Saraswati Eye Care Centre</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link href="https://fonts.cdnfonts.com/css/bank-gothic" rel="stylesheet">
+  <link rel="icon" href="assets/image/logoooooooooooooo.png">
+  <script src="https://use.fontawesome.com/releases/v5.15.4/js/all.js" defer></script>
+  <script src="assets/js/booking.js"></script>
+  <style>
+    .booking-result {
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 2rem;
+      text-align: center;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .result-icon {
+      font-size: 4rem;
+      color: #f44336;
+      margin-bottom: 1rem;
+    }
+    .result-title {
+      color: #f44336;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .error-details {
+      background: #ffebee;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 2rem 0;
+      border-left: 4px solid #f44336;
+    }
+    .what-next {
+      text-align: left;
+      margin: 2rem 0;
+      background: #fff3e0;
+      padding: 1.5rem;
+      border-radius: 8px;
+    }
+    .what-next h3 {
+      color: #ff9800;
+      margin-bottom: 1rem;
+    }
+    .what-next ul {
+      padding-left: 1.5rem;
+    }
+    .what-next li {
+      margin-bottom: 0.5rem;
+    }
+    .action-buttons {
+      margin-top: 2rem;
+    }
+    .btn {
+      padding: 0.75rem 1.5rem;
+      margin: 0.5rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    .btn-primary {
+      background: #7157A0;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #5a4482;
+    }
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+    }
+    .btn-secondary:hover {
+      background: #545b62;
+    }
+    .btn-danger {
+      background: #dc3545;
+      color: white;
+    }
+    .btn-danger:hover {
+      background: #c82333;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="logo-nav">
+      <div class="logo">
+        <img src="assets/image/sarsawati__logo_21.png" alt="Saraswati Eye Care Centre" />
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About us</a>
+        <a href="services.html">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="equipment.html">Equipment</a>
+        <a href="carrer.html">Career</a>
+        <a href="empanelment.html">Empanelment</a>
+        <a href="contact.html">Contact us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="padding: 2rem 0; min-height: 70vh;">
+    <div class="booking-result">
+      <div class="result-icon">
+        <i class="fas fa-times-circle"></i>
+      </div>
+      <h1 class="result-title">Booking Failed</h1>
+      <p style="font-size: 1.1rem; margin-bottom: 2rem;">Unfortunately, we couldn't complete your appointment booking.</p>
+      
+      <div class="error-details">
+        <h4><i class="fas fa-exclamation-triangle"></i> What Happened?</h4>
+        <p id="errorMessage">There was an issue processing your payment or booking request.</p>
+        <div id="bookingDetails"></div>
+      </div>
+
+      <div class="what-next">
+        <h3><i class="fas fa-question-circle"></i> What to Do Next?</h3>
+        <ul>
+          <li><strong>Payment Refund:</strong> If your payment was processed, it will be automatically refunded within 3-5 business days</li>
+          <li><strong>Try Again:</strong> You can try booking again by clicking the "Book Again" button below</li>
+          <li><strong>Different Payment Method:</strong> Consider using a different payment method if the previous one failed</li>
+          <li><strong>Direct Contact:</strong> Call us directly at +91-9876543210 to book over the phone</li>
+          <li><strong>Technical Issues:</strong> If you continue experiencing problems, please contact our support team</li>
+        </ul>
+      </div>
+
+      <div class="action-buttons">
+        <a href="appointment.html" class="btn btn-primary">
+          <i class="fas fa-redo"></i> Try Booking Again
+        </a>
+        <a href="contact.html" class="btn btn-secondary">
+          <i class="fas fa-phone"></i> Call Us Directly
+        </a>
+        <a href="index.html" class="btn btn-danger">
+          <i class="fas fa-home"></i> Back to Home
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Contact Info</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Saraswati Eye Care Centre</p>
+        <p><i class="fas fa-phone"></i> +91-9876543210</p>
+        <p><i class="fas fa-envelope"></i> info@saraswatieyecare.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Saraswati Eye Care Centre. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Get error details from URL and display
+    document.addEventListener('DOMContentLoaded', function() {
+      const urlParams = new URLSearchParams(window.location.search)
+      const bookingId = urlParams.get('bookingId')
+      const error = urlParams.get('error')
+      
+      const errorMessageEl = document.getElementById('errorMessage')
+      const detailsDiv = document.getElementById('bookingDetails')
+      
+      if (error) {
+        switch(error) {
+          case 'missing-transaction-id':
+            errorMessageEl.textContent = 'Transaction ID was missing from the payment response.'
+            break
+          case 'booking-not-found':
+            errorMessageEl.textContent = 'The booking record could not be found in our system.'
+            break
+          case 'server-error':
+            errorMessageEl.textContent = 'A server error occurred while processing your request.'
+            break
+          default:
+            errorMessageEl.textContent = `Error: ${error}`
+        }
+      }
+      
+      if (bookingId) {
+        detailsDiv.innerHTML = `
+          <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #ddd;">
+            <strong>Booking ID:</strong> ${bookingId}<br>
+            <strong>Status:</strong> <span style="color: #f44336;">Failed</span>
+          </div>
+        `
+      }
+    })
+  </script>
+</body>
+</html>

@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Saraswati Eye Care Centre</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link href="https://fonts.cdnfonts.com/css/bank-gothic" rel="stylesheet">
+  <link rel="icon" href="assets/image/logoooooooooooooo.png">
+  <script src="https://use.fontawesome.com/releases/v5.15.4/js/all.js" defer></script>
+
+  <style>
+
+
+
+   .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: #7157A0;
+      cursor: pointer;
+      padding: 0.5rem;
+      margin-left: auto;
+    } 
+
+    .close-menu {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: white;
+      cursor: pointer;
+      padding: 0.5rem;
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .logo-nav {
+        justify-content: space-between;
+        padding: 1rem;
+        position: relative;
+      }
+
+      .menu-toggle {
+        display: block;
+        position: absolute;
+        right: 1rem;
+        top: 0.5rem;
+       } 
+
+      #mainNav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background: #7157A0;
+        padding: 4rem 2rem 2rem;
+        transition: right 0.3s ease;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        overflow-y: auto;
+      }
+
+      #mainNav.active {
+        right: 0;
+      }
+
+      #mainNav a {
+        color: white;
+        font-size: 1.1rem;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        display: block;
+        width: 100%;
+      }
+
+      .close-menu {
+        display: block;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .menu-toggle {
+        right: 0.5rem;
+        top: 0.3rem;
+      }
+
+      #mainNav {
+        width: 100%;
+        max-width: none;
+      }
+    }
+
+
+
+
+
+
+
+    /* Services Header Styles */
+    .services-header {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: linear-gradient(135deg, #7157A0 0%, #8B7AB5 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 4px solid #FFD700;
+    }
+
+    .services-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('assets/image/pattern.png');
+      opacity: 0.1;
+      z-index: 1;
+    }
+
+    .services-header h1 {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      z-index: 2;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .services-header p {
+      font-size: 1.3rem;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.8;
+      position: relative;
+      opacity: 0.95;
+      z-index: 2;
+    }
+
+    .services-header .highlight {
+      color: #FFD700;
+      font-weight: 700;
+      position: relative;
+      display: inline-block;
+    }
+
+    .services-header .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #FFD700;
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .services-header .highlight:hover::after {
+      transform: scaleX(1);
+    }
+
+    .services-header .divider {
+      width: 100px;
+      height: 4px;
+      background: #FFD700;
+      margin: 2rem auto;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Grid Styles */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      padding: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card-image {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+      background: #f8f9fa;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(113, 87, 160, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .overlay span {
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 500;
+      padding: 0.8rem 1.5rem;
+      border: 2px solid white;
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .card:hover .overlay {
+      opacity: 1;
+    }
+
+    .card-content {
+      padding: 1.5rem;
+      text-align: center;
+      background: white;
+    }
+
+    .card-content h3 {
+      color: #7157A0;
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .card-content p {
+      color: #666;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      overflow-y: auto;
+      padding: 2rem;
+    }
+
+    .modal-content {
+      background: white;
+      width: 90%;
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2rem;
+      border-radius: 20px;
+      position: relative;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 1.5rem;
+      top: 1.5rem;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #7157A0;
+      z-index: 1;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .modal h2 {
+      color: #7157A0;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid #7157A0;
+    }
+
+    .service-description {
+      margin-bottom: 2rem;
+      line-height: 1.8;
+      font-size: 1.1rem;
+      color: #444;
+    }
+
+    .service-features {
+      background: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 15px;
+      margin-bottom: 2rem;
+    }
+
+    .service-features h3 {
+      color: #7157A0;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .service-features ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .service-features ul li {
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+      color: #444;
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .service-features ul li:before {
+      content: "•";
+      color: #7157A0;
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    .why-choose {
+      background: linear-gradient(135deg, #7157A0 0%, #8B7AB5 100%);
+      padding: 2rem;
+      border-radius: 15px;
+      color: white;
+    }
+
+    .why-choose h3 {
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .why-choose p {
+      margin: 0;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+
+    /* Responsive adjustments for services header */
+    @media (max-width: 768px) {
+      .services-header {
+        padding: 3rem 1.5rem;
+      }
+
+      .services-header h1 {
+        font-size: 2.5rem;
+        letter-spacing: 2px;
+      }
+
+      .services-header p {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .services-header {
+        padding: 2.5rem 1rem;
+      }
+
+      .services-header h1 {
+        font-size: 2rem;
+        letter-spacing: 1px;
+      }
+
+      .services-header p {
+        font-size: 1.1rem;
+      }
+
+      .services-header .divider {
+        width: 80px;
+        margin: 1.5rem auto;
+      }
+    }
+
+    /* Services Header Styles */
+    .services-header3 {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: linear-gradient(135deg, #7157A0 0%, #8B7AB5 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 4px solid #FFD700;
+    }
+
+    .services-header3::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('assets/image/pattern.png');
+      opacity: 0.1;
+      z-index: 1;
+    }
+
+    .services-header3 h1 {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      z-index: 2;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .services-header3 p {
+      font-size: 1.3rem;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.8;
+      position: relative;
+      opacity: 0.95;
+      z-index: 2;
+    }
+
+    .services-header3 .highlight {
+      color: #FFD700;
+      font-weight: 700;
+      position: relative;
+      display: inline-block;
+    }
+
+    .services-header3 .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #FFD700;
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .services-header3 .highlight:hover::after {
+      transform: scaleX(1);
+    }
+
+    .services-header3 .divider {
+      width: 100px;
+      height: 4px;
+      background: #FFD700;
+      margin: 2rem auto;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Card Content Styles */
+    .card-content3 {
+      padding: 1.8rem;
+      text-align: center;
+      background: white;
+      transition: all 0.3s ease;
+    }
+
+    .card-content3 h3 {
+      color: #7157A0;
+      margin-bottom: 0.8rem;
+      font-size: 1.4rem;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .card-content3 p {
+      color: #666;
+      font-size: 1rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .card:hover .card-content3 {
+      background: #f8f9fa;
+    }
+
+    .card:hover .card-content3 h3 {
+      color: #8B7AB5;
+    }
+
+    /* Modal Content Styles */
+    .modal-content3 {
+      background: white;
+      width: 90%;
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2.5rem;
+      border-radius: 20px;
+      position: relative;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .modal-content3 h2 {
+      color: #7157A0;
+      margin-bottom: 1.5rem;
+      font-size: 2.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 3px solid #7157A0;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+      .services-header3 {
+        padding: 3rem 1.5rem;
+      }
+
+      .services-header3 h1 {
+        font-size: 2.5rem;
+        letter-spacing: 2px;
+      }
+
+      .services-header3 p {
+        font-size: 1.2rem;
+      }
+
+      .card-content3 {
+        padding: 1.5rem;
+      }
+
+      .card-content3 h3 {
+        font-size: 1.3rem;
+      }
+
+      .modal-content3 {
+        padding: 2rem;
+        margin: 1.5rem auto;
+      }
+
+      .modal-content3 h2 {
+        font-size: 1.8rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .services-header3 {
+        padding: 2.5rem 1rem;
+      }
+
+      .services-header3 h1 {
+        font-size: 2rem;
+        letter-spacing: 1px;
+      }
+
+      .services-header3 p {
+        font-size: 1.1rem;
+      }
+
+      .services-header3 .divider {
+        width: 80px;
+        margin: 1.5rem auto;
+      }
+
+      .card-content3 {
+        padding: 1.2rem;
+      }
+
+      .card-content3 h3 {
+        font-size: 1.2rem;
+      }
+
+      .modal-content3 {
+        padding: 1.5rem;
+        margin: 1rem auto;
+      }
+
+      .modal-content3 h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-bar">
+      <div class="contact-info">
+        <span><i class="fa fa-envelope"></i> saraswatieyecarecentre@gmail.com</span>
+        <span class="divider">|</span>
+        <span><i class="fa fa-phone"></i> +91 97292-36700</span>
+      </div>
+      <div class="social-icons">
+        <a href="https://www.youtube.com/channel/UC20N0oFtFyMSQimvvfKUFzA" class="social-icon youtube-icon">
+          <i class="fab fa-youtube"></i>
+        </a>
+        <a href="https://www.facebook.com/people/Saraswati-Eye-care-And-Retina-Centre/100057587073474/# " class="social-icon facebook-icon">
+          <i class="fab fa-facebook"></i>
+        </a>
+        <a href="https://www.instagram.com/saraswatieyecarecentre/" class="social-icon instagram-icon">
+          <i class="fab fa-instagram"></i>
+        </a>
+      </div>
+      <div class="top-right-buttons">
+        <a href="appointment.html" class="appointment-btn"><i class="fa fa-bell"></i> Appointment</a>
+      </div>
+    </div>
+
+    <div class="logo-nav">
+      <div class="logo">
+        <img src="assets/image/sarsawati__logo_21.png" alt="Saraswati Eye Care Centre Logo" />
+        <!-- <div class="logo-text">
+          <h1>Saraswati <span class="eye">👁</span></h1>
+          <p>EYE CARE CENTRE</p>
+        </div> -->
+      </div>
+      <button class="menu-toggle" id="menuToggle"><i class="fa fa-bars"></i></button>
+
+      <nav id="mainNav">
+        <button class="close-menu" id="closeMenu"><i class="fa fa-times"></i></button>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="services.html">Services</a>
+        <a href="carrer.html">Carrer</a>
+        <a href = "equipment.html">Equipments</a>
+        <a href="empanelment.html">Empanelment</a>
+        <a href="contact.html">Contact us</a>
+      </nav>
+    </div>
+    <div class="scroll-indicator"></div>
+  </header>
+
+
+  <!-- <div class="services-header3">
+    <h1>Our <span class="highlight">Specialized</span> Services</h1>
+    <div class="divider"></div>
+    <p>Experience world-class eye care with our comprehensive range of specialized services, delivered by expert ophthalmologists using cutting-edge technology.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-image">
+        <img src="assets/image/cataractServices.png" alt="Cataract">
+        <div class="overlay" onclick="openServiceModal('Cataract Services')">
+          <span>Learn More</span>
+        </div>
+      </div>
+      <div class="card-content3">
+        <h3>Cataract Services</h3>
+        <p>Advanced cataract surgery with premium IOLs</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-image">
+        <img src="assets/image/glaucomaManagement.png" alt="Glaucoma">
+        <div class="overlay" onclick="openServiceModal('Glaucoma Management')">
+          <span>Learn More</span>
+        </div>
+      </div>
+      <div class="card-content3">
+        <h3>Glaucoma Management</h3>
+        <p>Early detection and advanced treatment options</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-image">
+        <img src="assets/image/RetinaServies.png" alt="Retina">
+        <div class="overlay" onclick="openServiceModal('Retina Services')">
+          <span>Learn More</span>
+        </div>
+      </div>
+      <div class="card-content3">
+        <h3>Retina Services</h3>
+        <p>Expert care for retinal conditions</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-image">
+        <img src="assets/image/pediatricEye.png" alt="Pediatric">
+        <div class="overlay" onclick="openServiceModal('Pediatric Eye Care & Squint Services')">
+          <span>Learn More</span>
+        </div>
+      </div>
+      <div class="card-content3">
+        <h3>Pediatric Eye Care</h3>
+        <p>Specialized care for children's eye health</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-image">
+        <img src="assets/image/MyphiaClinic.png" alt="Refractive" style="object-fit: contain; background: #f8f9fa;">
+        <div class="overlay" onclick="openServiceModal('Refractive Error Correction')">
+          <span>Learn More</span>
+        </div>
+      </div>
+      <div class="card-content3">
+        <h3>Myopia Clinic</h3>
+        <p>Advanced solutions for refractive errors</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-image">
+        <img src="assets/image/CorenaOcu.png" alt="Cornea">
+        <div class="overlay" onclick="openServiceModal('Cornea and Ocular Surface Disorders')">
+          <span>Learn More</span>
+        </div>
+      </div>
+      <div class="card-content3">
+        <h3>Cornea Services</h3>
+        <p>Expert care for corneal conditions</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-image">
+        <img src="assets/image/comprenhsiveexam.png" alt="Comprehensive">
+        <div class="overlay" onclick="openServiceModal('Comprehensive Eye Exams')">
+          <span>Learn More</span>
+        </div>
+      </div>
+      <div class="card-content3">
+        <h3>Eye Exams</h3>
+        <p>Complete eye health assessment</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal" class="modal">
+    <div class="modal-content3">
+      <span class="modal-close" onclick="closeModal()">&times;</span>
+      <h2 id="modalTitle"></h2>
+      <div id="modalDescription"></div>
+    </div>
+  </div> -->
+
+
+
+
+
+
+   <div class="services-header3">
+    <h1>Our <span class="highlight">Specialized</span> Services</h1>
+    <div class="divider"></div>
+    <p>Experience world-class eye care with our comprehensive range of specialized services, delivered by expert ophthalmologists using cutting-edge technology.</p>
+  </div>
+
+
+
+
+
+
+
+
+  <section class="services-section">
+      <h2 class="section-title">SERVICES-WE OFFER</h2>
+      <div class="services-container">
+        <div class="service-box top-left">
+          <img src="assets/image/cataract.png" alt="Cataract">
+          <h3>Cataract Services</h3>
+          <p>Cataract is a cloudiness or opacity of the eye's natural clear lens.<br><a href=" # " onclick="openServiceModal('cataract'); return false;">Read More... </a></p>
+        </div>
+        <div class="service-box mid-left">
+          <img src="assets/image/vitreoetinal Services.jpg" alt="Vitreoretinal">
+          <h3>Vitreoretinal Service</h3>
+          <p>Vitrectomy for retinal detachments, epiretinal membrane, macular hole, vitreomacular... <br><a href=" # " onclick="openServiceModal('vitreoretinal'); return false;">Read More... </a></p>
+        </div>
+        <div class="service-box bottom-left">
+          <img src="assets/image/MyphiaClinic.png" alt="Refractive">
+          <h3>Myopia Clinic</h3>
+          <p>Myopia clinic specializes in diagnosing, treating, and managing myopia, also known as nearsightedness<br><a href=" # " onclick="openServiceModal('refractive'); return false;">Read More.. </a></p>
+        </div>
+
+        <div class="service-box top-right">
+          <img src="assets/image/glaucoma.jpg" alt="Glaucoma">
+          <h3>Glaucoma</h3>
+          <p>Serious eye disease caused by increased fluid pressure within.<br><a href=" # " onclick="openServiceModal('glaucoma'); return false;">Read More... </a></p>
+        </div>
+        <div class="service-box mid-right">
+          <img src="assets/image/Pediatric.png" alt="Pediatric">
+          <h3>Pediatric Service</h3>
+          <p>Diagnosis and management of pediatric eye disorders like refractive error.<br><a href=" # " onclick="openServiceModal('pediatric'); return false;">Read More... </a></p>
+        </div>
+        <div class="service-box bottom-right">
+          <img src="assets/image/ocular.png" alt="Uveitis">
+          <h3>Uveitis and Ocular Immunology</h3>
+          <p>The Uveitis & Ocular Immunology Service provides multidisciplinary... <br><a href=" # " onclick="openServiceModal('uveitis'); return false;">Read More... </a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Details Modal -->
+    <div id="serviceModal" class="modal">
+      <div class="modal-content service-modal-content">
+        <span onclick="closeServiceModal()" class="close">&times;</span>
+        <div id="serviceModalBody"></div>
+      </div>
+    </div>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>Ready to Experience Better Vision?</h2>
+      <p>Book your appointment today and take the first step towards clearer vision with our expert eye care services.</p>
+      <div class="cta-buttons">
+        <a href="appointment.html" class="cta-button cta-primary">Book Appointment</a>
+        <a href="contact.html" class="cta-button cta-secondary">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-main">
+        <div class="footer-section about">
+          <div class="footer-logo">
+            <img src="assets/image/sarsawati__logo_21.png" alt="Saraswati Eye Care Centre Logo">
+            <div>
+              <h3>Saraswati <span class="eye">👁</span></h3>
+              <p>EYE CARE CENTRE <span class="since">Since 2010</span></p>
+            </div>
+          </div>
+          <p class="about-text">Saraswati Eye Care Centre, established in 2010, is committed to providing the best eye care services with advanced technology and experienced professionals.</p>
+        </div>
+
+        <div class="footer-section services">
+          <h3>Our Services</h3>
+          <ul>
+           <li><i class="fa fa-check"></i> Eye Examination</li>
+              <li><i class="fa fa-check"></i> Cataract Services</li>
+              <li><i class="fa fa-check"></i> Retina Services</li>
+              <li><i class="fa fa-check"></i> Glaucoma Treatment</li>
+              <li><i class="fa fa-check"></i> Pediatric Ophthalmology</li>
+              <li><i class="fa fa-check"></i> Squint Services</li>
+              <li><i class="fa fa-check"></i>  Branded Optical Shop </li>
+          </ul>
+        </div>
+
+        <div class="footer-section links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html"><i class="fa fa-angle-right"></i> Home</a></li>
+            <li><a href="about.html"><i class="fa fa-angle-right"></i> About Us</a></li>
+            <li><a href="services.html"><i class="fa fa-angle-right"></i> Services</a></li>
+            <li><a href="gallery.html"><i class="fa fa-angle-right"></i> Gallery</a></li>
+            <li><a href="contact.html"><i class="fa fa-angle-right"></i> Contact</a></li>
+            <li><a href="cancellation-refund.html"><i class="fa fa-angle-right"></i> Cancellation-refund</a></li>
+            <li><a href="terms-conditions.html"><i class="fa fa-angle-right"></i> Terms of use</a></li>
+            <li><a href="privacy-policy.html"><i class="fa fa-angle-right"></i>Privacy Policy</a></li>
+             <li><a href="shipping-delivery.html"><i class="fa fa-angle-right"></i>Shipping & Delivery</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section social">
+          <h3>Connect With Us</h3>
+          <div class="social-icons">
+            <a href="https://www.youtube.com/channel/UC20N0oFtFyMSQimvvfKUFzA" class="social-icon">
+              <img src="assets/image/youtube.png" alt="YouTube">
+            </a>
+            <a href="https://www.facebook.com/people/Saraswati-Eye-care-And-Retina-Centre/100057587073474/#" class="social-icon">
+              <img src="assets/image/facebook.png" alt="Facebook">
+            </a>
+            <a href="https://www.instagram.com/saraswatieyecarecentre/" class="social-icon">
+              <img src="assets/image/instagram.png" alt="Instagram">
+            </a>
+          </div>
+          <div class="newsletter">
+            <h4>Subscribe to Newsletter</h4>
+            <form class="newsletter-form" id="newsletterForm">
+              <div class="input-group">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">
+                  <i class="fa fa-paper-plane"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-section">
+        <div class="contact-map-wrapper">
+          <div class="contact-info">
+            <h3>Contact Information</h3>
+            <div class="contact">
+              <p><i class="fa fa-phone"></i> +91 97292-36700</p>
+              <p><i class="fa fa-envelope"></i> saraswatieyecarecentre@gmail.com</p>
+            </div>
+          </div>
+          <div class="map-section">
+            <h3>Our Location</h3>
+            <div class="map-container">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d13915.68726212107!2d76.325329!3d29.313969000000004!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391204530f997803%3A0xcfaa462e2c2ba3c1!2sSaraswati%20Eye%20Care%20and%20Retina%20Centre!5e0!3m2!1sen!2sin!4v1746867451317!5m2!1sen!2sin" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Saraswati Eye Care Centre. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/919729236700" class="whatsapp-btn" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script>
+
+  </script>
+
+
+
+
+  <script src="assets/js/script.js"></script>
+
+</body>
+</html>

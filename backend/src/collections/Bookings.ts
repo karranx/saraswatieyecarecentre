@@ -1,0 +1,142 @@
+import type { CollectionConfig } from 'payload'
+
+export const Bookings: CollectionConfig = {
+  slug: 'bookings',
+  admin: {
+    useAsTitle: 'patientName',
+    defaultColumns: ['patientName', 'email', 'phone', 'appointmentDate', 'status', 'paymentStatus'],
+  },
+  access: {
+    read: () => true,
+    create: () => true,
+    update: () => true,
+    delete: () => true,
+  },
+  fields: [
+    {
+      name: 'patientName',
+      type: 'text',
+      required: true,
+      label: 'Patient Name',
+    },
+    {
+      name: 'email',
+      type: 'email',
+      required: true,
+      label: 'Email Address',
+    },
+    {
+      name: 'phone',
+      type: 'text',
+      required: true,
+      label: 'Phone Number',
+    },
+    {
+      name: 'age',
+      type: 'number',
+      required: true,
+      label: 'Age',
+    },
+    {
+      name: 'gender',
+      type: 'select',
+      required: true,
+      options: [
+        { label: 'Male', value: 'male' },
+        { label: 'Female', value: 'female' },
+        { label: 'Other', value: 'other' },
+      ],
+      label: 'Gender',
+    },
+    {
+      name: 'appointmentDate',
+      type: 'date',
+      required: true,
+      label: 'Appointment Date',
+    },
+    {
+      name: 'appointmentTime',
+      type: 'select',
+      required: true,
+      options: [
+        { label: '9:00 AM', value: '09:00' },
+        { label: '10:00 AM', value: '10:00' },
+        { label: '11:00 AM', value: '11:00' },
+        { label: '12:00 PM', value: '12:00' },
+        { label: '2:00 PM', value: '14:00' },
+        { label: '3:00 PM', value: '15:00' },
+        { label: '4:00 PM', value: '16:00' },
+        { label: '5:00 PM', value: '17:00' },
+      ],
+      label: 'Appointment Time',
+    },
+    {
+      name: 'serviceType',
+      type: 'select',
+      required: true,
+      options: [
+        { label: 'General Consultation', value: 'consultation' },
+        { label: 'Cataract Surgery', value: 'cataract' },
+        { label: 'Retina Treatment', value: 'retina' },
+        { label: 'Glaucoma Treatment', value: 'glaucoma' },
+        { label: 'Pediatric Eye Care', value: 'pediatric' },
+        { label: 'Refractive Surgery', value: 'refractive' },
+      ],
+      label: 'Service Type',
+    },
+    {
+      name: 'symptoms',
+      type: 'textarea',
+      label: 'Symptoms/Concerns',
+    },
+    {
+      name: 'status',
+      type: 'select',
+      required: true,
+      defaultValue: 'pending',
+      options: [
+        { label: 'Pending', value: 'pending' },
+        { label: 'Confirmed', value: 'confirmed' },
+        { label: 'Completed', value: 'completed' },
+        { label: 'Cancelled', value: 'cancelled' },
+      ],
+      label: 'Booking Status',
+    },
+    {
+      name: 'paymentStatus',
+      type: 'select',
+      required: true,
+      defaultValue: 'pending',
+      options: [
+        { label: 'Pending', value: 'pending' },
+        { label: 'Paid', value: 'paid' },
+        { label: 'Failed', value: 'failed' },
+        { label: 'Refunded', value: 'refunded' },
+      ],
+      label: 'Payment Status',
+    },
+    {
+      name: 'paymentAmount',
+      type: 'number',
+      required: true,
+      defaultValue: 300,
+      label: 'Payment Amount (₹)',
+    },
+    {
+      name: 'transactionId',
+      type: 'text',
+      label: 'Transaction ID',
+    },
+    {
+      name: 'merchantTransactionId',
+      type: 'text',
+      label: 'Merchant Transaction ID',
+    },
+    {
+      name: 'paymentResponse',
+      type: 'json',
+      label: 'Payment Response',
+    },
+  ],
+  timestamps: true,
+}

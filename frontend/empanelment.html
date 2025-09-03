@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Saraswati Eye Care Centre</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link href="https://fonts.cdnfonts.com/css/bank-gothic" rel="stylesheet">
+  <link rel="icon" href="assets/image/logoooooooooooooo.png">
+  <script src="https://use.fontawesome.com/releases/v5.15.4/js/all.js" defer></script>
+
+
+
+  <style>
+   
+
+
+   .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: #7157A0;
+      cursor: pointer;
+      padding: 0.5rem;
+      margin-left: auto;
+    } 
+
+    .close-menu {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: white;
+      cursor: pointer;
+      padding: 0.5rem;
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .logo-nav {
+        justify-content: space-between;
+        padding: 1rem;
+        position: relative;
+      }
+
+      .menu-toggle {
+        display: block;
+        position: absolute;
+        right: 1rem;
+        top: 0.5rem;
+       } 
+
+      #mainNav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background: #7157A0;
+        padding: 4rem 2rem 2rem;
+        transition: right 0.3s ease;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        overflow-y: auto;
+      }
+
+      #mainNav.active {
+        right: 0;
+      }
+
+      #mainNav a {
+        color: white;
+        font-size: 1.1rem;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        display: block;
+        width: 100%;
+      }
+
+      .close-menu {
+        display: block;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .menu-toggle {
+        right: 0.5rem;
+        top: 0.3rem;
+      }
+
+      #mainNav {
+        width: 100%;
+        max-width: none;
+      }
+    }
+
+
+
+
+
+
+
+
+
+
+
+      /* Mobile styles for empanelment section */
+      .empanelment-container {
+        width: 100%;
+        margin: 0;
+        padding: 4rem 2rem;
+        background-color: #7157A0;
+        box-shadow: 0 5px 20px rgba(113, 87, 160, 0.2);
+        box-sizing: border-box;
+      }
+
+      @media (max-width: 900px) {
+        .empanelment-container {
+          padding: 2.5rem 1rem;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .empanelment-container {
+          padding: 1.2rem 0.2rem;
+        }
+      }
+
+      .empanelment-title {
+        text-align: center;
+        color: white;
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+        font-weight: bold;
+        position: relative;
+        padding-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        line-height: 1.1;
+        max-width: 100vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-left: auto;
+        margin-right: auto;
+        display: block;
+      }
+
+      .empanelment-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background: white;
+        transition: width 0.3s ease;
+      }
+
+      .empanelment-container:hover .empanelment-title::after {
+        width: 150px;
+      }
+
+      .empanelment-desc {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 3rem;
+        line-height: 1.8;
+        font-size: 1.1rem;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      @media (max-width: 600px) {
+        .empanelment-title {
+          font-size: 1rem;
+          padding-bottom: 6px;
+          margin-bottom: 1rem;
+          font-weight: bold;
+          max-width: 95vw;
+          overflow: visible;
+          text-overflow: unset;
+          white-space: normal;
+          word-break: break-word;
+          text-align: center;
+          display: block;
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .empanelment-title::after {
+          width: 36px;
+          height: 2px;
+        }
+        .empanelment-desc {
+          font-size: 0.95rem;
+          margin-bottom: 1.5rem;
+        }
+      }
+
+      .logo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1.5rem;
+        padding: 1rem 0;
+        max-width: 1100px;
+        margin: 0 auto;
+        width: 100%;
+        justify-items: center;
+      }
+
+      /* Center single card in grid */
+      .logo-grid:only-child, .logo-grid:has(.logo-card:only-child) {
+        justify-items: center;
+      }
+
+      @media (max-width: 900px) {
+        .logo-grid {
+          grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+          gap: 1rem;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .logo-grid {
+          grid-template-columns: 1fr;
+          gap: 1.1rem;
+          padding: 0.2rem 0;
+          justify-items: center;
+        }
+      }
+
+      .logo-card {
+        background: #fff;
+        border-radius: 15px;
+        padding: 1.2rem 0.5rem 0.7rem 0.5rem;
+        text-align: center;
+        box-shadow: 0 2px 10px rgba(113, 87, 160, 0.08);
+        transition: box-shadow 0.3s, transform 0.3s;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 140px;
+        height: 100%;
+        max-width: 220px;
+        width: 100%;
+      }
+
+      .logo-card:hover {
+        box-shadow: 0 6px 24px rgba(113, 87, 160, 0.18);
+        transform: translateY(-4px) scale(1.03);
+      }
+
+      .logo-card img {
+        width: 70px;
+        height: 70px;
+        object-fit: contain;
+        margin-bottom: 0.7rem;
+        transition: transform 0.3s;
+      }
+
+      .logo-card:hover img {
+        transform: scale(1.08);
+      }
+
+      .logo-card span {
+        color: #333;
+        font-weight: 600;
+        font-size: 1rem;
+        margin-top: auto;
+        padding-top: 0.5rem;
+        word-break: break-word;
+      }
+
+      @media (max-width: 900px) {
+        .logo-card {
+          padding: 0.8rem 0.2rem 0.5rem 0.2rem;
+          min-height: 110px;
+          max-width: 180px;
+        }
+        .logo-card img {
+          width: 50px;
+          height: 50px;
+        }
+        .logo-card span {
+          font-size: 0.95rem;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .logo-card {
+          padding: 0.7rem 0.1rem 0.5rem 0.1rem;
+          min-height: 110px;
+          margin: 0 0 0.4rem 0;
+          border-radius: 10px;
+          max-width: 220px;
+        }
+        .logo-card img {
+          width: 54px;
+          height: 54px;
+          margin-bottom: 0.3rem;
+        }
+        .logo-card span {
+          font-size: 0.92rem;
+          padding-top: 0.2rem;
+        }
+      }
+
+
+
+
+
+
+
+
+
+
+
+      /* Hero Section Styles */
+      .hero-section1 {
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/image/hero-bg.jpg');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        text-align: center;
+        padding: 4rem 2rem;
+        position: relative;
+      }
+
+      .hero-section1 .title {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        font-weight: bold;
+      }
+
+      .hero-section1 .subtitle {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+      }
+
+      /* Breadcrumb Styles */
+      .breadcrumb {
+        background: #f5f5f5;
+        padding: 1rem 2rem;
+        font-size: 0.9rem;
+      }
+
+      .breadcrumb a {
+        color: #7157A0;
+        text-decoration: none;
+      }
+
+      .breadcrumb span {
+        color: #666;
+      }
+
+      /* Empanelment Container Styles */
+      .empanelment-container {
+        width: 100%;
+        margin: 0;
+        padding: 4rem 2rem;
+        background-color: #7157A0;
+        box-shadow: 0 5px 20px rgba(113, 87, 160, 0.2);
+      }
+
+      .empanelment-title {
+        text-align: center;
+        color: white;
+        font-size: 3rem;
+        margin-bottom: 2rem;
+        font-weight: bold;
+        position: relative;
+        padding-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .empanelment-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background: white;
+        transition: width 0.3s ease;
+      }
+
+      .empanelment-container:hover .empanelment-title::after {
+        width: 150px;
+      }
+
+      .empanelment-desc {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 3rem;
+        line-height: 1.8;
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* Logo Grid Styles */
+      .logo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2.5rem;
+        padding: 1rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .logo-card {
+        background: white;
+        border-radius: 15px;
+        padding: 2.5rem;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 250px; /* Fixed height for all cards */
+      }
+
+      .logo-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, rgba(113, 87, 160, 0.1), rgba(113, 87, 160, 0.2));
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .logo-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      .logo-card:hover::before {
+        opacity: 1;
+      }
+
+      .logo-card img {
+        width: 120px; /* Fixed width for all images */
+        height: 120px; /* Fixed height for all images */
+        object-fit: contain; /* Maintain aspect ratio */
+        margin-bottom: 1.5rem;
+        transition: transform 0.3s ease;
+      }
+
+      .logo-card:hover img {
+        transform: scale(1.1);
+      }
+
+      .logo-card span {
+        display: block;
+        color: #333;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: color 0.3s ease;
+        margin-top: auto; /* Push text to bottom */
+        padding-top: 1rem;
+      }
+
+      .logo-card:hover span {
+        color: #7157A0;
+      }
+
+      @media (max-width: 768px) {
+        .logo-card {
+          height: 220px; /* Slightly smaller height for tablets */
+          padding: 2rem;
+        }
+
+        .logo-card img {
+          width: 100px;
+          height: 100px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .logo-card {
+          height: 200px; /* Even smaller height for mobile */
+          padding: 1.5rem;
+        }
+
+        .logo-card img {
+          width: 80px;
+          height: 80px;
+        }
+      }
+
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 1000;
+      }
+
+      .modal-content {
+        position: relative;
+        background: white;
+        width: 90%;
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 2rem;
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      .close-btn {
+        position: absolute;
+        right: 1rem;
+        top: 1rem;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #666;
+      }
+
+      .modal-content img {
+        max-width: 200px;
+        margin: 1rem auto;
+      }
+
+      .modal-content h2 {
+        color: #7157A0;
+        margin: 1rem 0;
+      }
+
+      .modal-content p {
+        color: #666;
+        line-height: 1.6;
+      }
+  </style>
+ 
+</head>
+<body>
+  <header>
+    <div class="top-bar">
+      <div class="contact-info">
+        <span><i class="fa fa-envelope"></i> saraswatieyecarecentre@gmail.com</span>
+        <span class="divider">|</span>
+        <span><i class="fa fa-phone"></i> +91 97292-36700</span>
+      </div>
+      <div class="social-icons">
+        <a href="https://www.youtube.com/channel/UC20N0oFtFyMSQimvvfKUFzA" class="social-icon youtube-icon">
+          <i class="fab fa-youtube"></i>
+        </a>
+        <a href="https://www.facebook.com/people/Saraswati-Eye-care-And-Retina-Centre/100057587073474/# " class="social-icon facebook-icon">
+          <i class="fab fa-facebook"></i>
+        </a>
+        <a href="https://www.instagram.com/saraswatieyecarecentre/" class="social-icon instagram-icon">
+          <i class="fab fa-instagram"></i>
+        </a>
+      </div>
+      <div class="top-right-buttons">
+        <a href="appointment.html" class="appointment-btn"><i class="fa fa-bell"></i> Appointment</a>
+      </div>
+    </div>
+
+    <div class="logo-nav">
+      <div class="logo">
+        <img src="assets/image/sarsawati__logo_21.png" alt="Saraswati Eye Care Centre Logo" />
+        <!-- <div class="logo-text">
+          <h1>Saraswati <span class="eye">👁</span></h1>
+          <p>EYE CARE CENTRE</p>
+        </div> -->
+      </div>
+      <button class="menu-toggle" id="menuToggle"><i class="fa fa-bars"></i></button>
+
+      <nav id="mainNav">
+        <button class="close-menu" id="closeMenu"><i class="fa fa-times"></i></button>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="services.html">Services</a>
+        <a href="carrer.html">Carrer</a>
+        <a href = "equipment.html">Equipments</a>
+        <a href="empanelment.html">Empanelment</a>
+        <a href="contact.html">Contact us</a>
+      </nav>
+    </div>
+    <div class="scroll-indicator"></div>
+  </header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- <div class="hero-section1">
+    <div class="overlay">
+      <h1 class="title">EMPANELMENTS</h1>
+      <p class="subtitle">SECC (NABH Accredited) is now empanelled with following private</p>
+      <p class="subtitle">TPA and Government schemes</p>
+    </div>
+  </div>
+
+   <div class="breadcrumb">
+    <a href="index.html">HOME</a> /
+    
+    <span>EMPANELMENT</span>
+  </div>  -->
+
+
+
+
+
+
+ <div class="empanelment-container">
+    <h1 class="empanelment-title">OUR EMPANELMENTS</h1>
+    <p class="empanelment-desc">Saraswati Eye Care Centre (NABH Accredited) is empanelled with the following private TPA and Government schemes.<br>List of empanelments includes:</p>
+    <div class="logo-grid">
+      <div class="logo-card" data-name="CGHS"><img src="assets/image/government.png" alt="CGHS" /><span>Haryana Government</span></div>
+       <div class="logo-card" data-name="ECHS"><img src="assets/image/echs.png" alt="ECHS" /><span>ECHS</span></div>
+      <div class="logo-card" data-name="PM-JAY"><img src="assets/image/pmjay.png" alt="PM-JAY" /><span>PM-JAY</span></div>
+     <div class="logo-card" data-name="STAR HEALTH"><img src="assets/image/StarHealth.png" alt="STAR HEALTH" /><span>STAR HEALTH</span></div>
+      <div class="logo-card" data-name="Medi Assist"><img src="assets/image/mediaassist.png" alt="Medi Assist" /><span>Medi Assist</span></div>
+      <div class="logo-card" data-name="ICICI Lombard"><img src="assets/image/icicilombard.png" alt="ICICI Lombard" /><span>ICICI Lombard</span></div>
+      <div class="logo-card" data-name="Aditya Birla"><img src="assets/image/adityabirla.png" alt="Aditya Birla" /><span>Aditya Birla</span></div>
+      <div class="logo-card" data-name="Manipal Cigna"><img src="assets/image/manipalcigna.png" alt="Manipal Cigna" /><span>Manipal Cigna</span></div>
+      <div class="logo-card" data-name="Max Bupa"><img src="assets/image/maxbupa.png" alt="Max Bupa" /><span>Max Bupa</span></div>
+      
+      <div class="logo-card" data-name="Safeway TPA"><img src="assets/image/rakshatpa.png" alt="Raksha TPA" /><span>Safeway TPA</span></div>
+      <div class="logo-card" data-name="Chola MS"><img src="assets/image/chola.png" alt="Chola MS" /><span>Chola MS</span></div>
+      <!-- <div class="logo-card" data-name="Reliance"><img src="assets/image/reliance.png" alt="Reliance" /><span>Reliance</span></div> -->
+    </div>
+  </div>
+  <div id="logoModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <img id="modalLogo" src="" alt="" />
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc">More information about the empanelment will appear here.</p>
+    </div>
+  </div>
+
+
+
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-main">
+        <div class="footer-section about">
+          <div class="footer-logo">
+            <img src="assets/image/sarsawati__logo_21.png" alt="Saraswati Eye Care Centre Logo">
+            <div>
+              <h3>Saraswati <span class="eye">👁</span></h3>
+              <p>EYE CARE CENTRE <span class="since">Since 2010</span></p>
+            </div>
+          </div>
+          <p class="about-text">Saraswati Eye Care Centre, established in 2010, is committed to providing the best eye care services with advanced technology and experienced professionals.</p>
+        </div>
+
+        <div class="footer-section services">
+          <h3>Our Services</h3>
+          <ul>
+           <li><i class="fa fa-check"></i> Eye Examination</li>
+              <li><i class="fa fa-check"></i> Cataract Services</li>
+              <li><i class="fa fa-check"></i> Retina Services</li>
+              <li><i class="fa fa-check"></i> Glaucoma Treatment</li>
+              <li><i class="fa fa-check"></i> Pediatric Ophthalmology</li>
+              <li><i class="fa fa-check"></i> Squint Services</li>
+              <li><i class="fa fa-check"></i>  Branded Optical Shop </li>
+          </ul>
+        </div>
+
+        <div class="footer-section links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html"><i class="fa fa-angle-right"></i> Home</a></li>
+            <li><a href="about.html"><i class="fa fa-angle-right"></i> About Us</a></li>
+            <li><a href="services.html"><i class="fa fa-angle-right"></i> Services</a></li>
+            <li><a href="gallery.html"><i class="fa fa-angle-right"></i> Gallery</a></li>
+            <li><a href="contact.html"><i class="fa fa-angle-right"></i> Contact</a></li>
+            <li><a href="cancellation-refund.html"><i class="fa fa-angle-right"></i> Cancellation-refund</a></li>
+            <li><a href="terms-conditions.html"><i class="fa fa-angle-right"></i> Terms of use</a></li>
+            <li><a href="privacy-policy.html"><i class="fa fa-angle-right"></i>Privacy Policy</a></li>
+            <li><a href="shipping-delivery.html"><i class="fa fa-angle-right"></i>Shipping & Delivery</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section social">
+          <h3>Connect With Us</h3>
+          <div class="social-icons">
+            <a href="https://www.youtube.com/channel/UC20N0oFtFyMSQimvvfKUFzA" class="social-icon">
+              <img src="assets/image/youtube.png" alt="YouTube">
+            </a>
+            <a href="https://www.facebook.com/people/Saraswati-Eye-care-And-Retina-Centre/100057587073474/#" class="social-icon">
+              <img src="assets/image/facebook.png" alt="Facebook">
+            </a>
+            <a href="https://www.instagram.com/saraswatieyecarecentre/" class="social-icon">
+              <img src="assets/image/instagram.png" alt="Instagram">
+            </a>
+          </div>
+          <div class="newsletter">
+            <h4>Subscribe to Newsletter</h4>
+            <form class="newsletter-form" id="newsletterForm">
+              <div class="input-group">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">
+                  <i class="fa fa-paper-plane"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-section">
+        <div class="contact-map-wrapper">
+          <div class="contact-info">
+            <h3>Contact Information</h3>
+            <div class="contact">
+              <p><i class="fa fa-phone"></i> +91 97292-36700</p>
+              <p><i class="fa fa-envelope"></i> saraswatieyecarecentre@gmail.com</p>
+            </div>
+          </div>
+          <div class="map-section">
+            <h3>Our Location</h3>
+            <div class="map-container">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d13915.68726212107!2d76.325329!3d29.313969000000004!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391204530f997803%3A0xcfaa462e2c2ba3c1!2sSaraswati%20Eye%20Care%20and%20Retina%20Centre!5e0!3m2!1sen!2sin!4v1746867451317!5m2!1sen!2sin" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Saraswati Eye Care Centre. All rights reserved.</p>
+    </div>
+  </footer>
+
+ <a href="https://wa.me/919729236700" class="whatsapp-btn" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+
+
+
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const menuToggle = document.getElementById('menuToggle');
+      const mainNav = document.getElementById('mainNav');
+      const closeMenu = document.getElementById('closeMenu');
+
+      if (menuToggle && mainNav && closeMenu) {
+        menuToggle.addEventListener('click', function () {
+          mainNav.classList.add('active');
+        });
+
+        closeMenu.addEventListener('click', function () {
+          mainNav.classList.remove('active');
+        });
+      }
+    });
+  </script>
+
+  <script src = "assets/js/empanelment.js"></script>
+  <script src="assets/js/script.js"></script>
+
+ 
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

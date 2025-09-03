@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Advanced Equipment - Saraswati Eye Care Centre</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link href="https://fonts.cdnfonts.com/css/bank-gothic" rel="stylesheet">
+  <link rel="icon" href="assets/image/logoooooooooooooo.png">
+  <script src="https://use.fontawesome.com/releases/v5.15.4/js/all.js" defer></script>
+
+  <style>
+
+
+
+       .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: #7157A0;
+      cursor: pointer;
+      padding: 0.5rem;
+      margin-left: auto;
+    } 
+
+    .close-menu {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: white;
+      cursor: pointer;
+      padding: 0.5rem;
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .logo-nav {
+        justify-content: space-between;
+        padding: 1rem;
+        position: relative;
+      }
+
+      .menu-toggle {
+        display: block;
+        position: absolute;
+        right: 1rem;
+        top: 0.5rem;
+       } 
+
+      #mainNav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background: #7157A0;
+        padding: 4rem 2rem 2rem;
+        transition: right 0.3s ease;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        overflow-y: auto;
+      }
+
+      #mainNav.active {
+        right: 0;
+      }
+
+      #mainNav a {
+        color: white;
+        font-size: 1.1rem;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        display: block;
+        width: 100%;
+      }
+
+      .close-menu {
+        display: block;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .menu-toggle {
+        right: 0.5rem;
+        top: 0.3rem;
+      }
+
+      #mainNav {
+        width: 100%;
+        max-width: none;
+      }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    .equipment-header {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: linear-gradient(135deg, #7157A0 0%, #8B7AB5 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .equipment-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('assets/image/pattern.png') repeat;
+      opacity: 0.1;
+    }
+
+    .equipment-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      position: relative;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .equipment-header p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.6;
+      position: relative;
+      opacity: 0.9;
+    }
+
+    .equipment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      padding: 4rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .equipment-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .equipment-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      border-color: #7157A0;
+    }
+
+    .equipment-image {
+      height: 250px;
+      overflow: hidden;
+      position: relative;
+      background: #f8f9fa;
+    }
+
+    .equipment-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: all 0.5s ease;
+      padding: 1rem;
+    }
+
+    .equipment-image .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(113, 87, 160, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .equipment-image .overlay span {
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 500;
+      padding: 0.8rem 1.5rem;
+      border: 2px solid white;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .equipment-image .overlay:hover span {
+      transform: scale(1.1);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .equipment-image:hover .overlay {
+      opacity: 1;
+    }
+
+    .equipment-card:hover .equipment-image img {
+      transform: scale(1.05);
+    }
+
+    .equipment-content {
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .equipment-card:hover .equipment-content h3 {
+      color: #7157A0;
+    }
+
+    .equipment-content h3 {
+      color: #7157A0;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .equipment-content p {
+      color: #666;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .equipment-specs {
+      background: #f8f9fa;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .equipment-card:hover .equipment-specs {
+      background: rgba(113, 87, 160, 0.1);
+    }
+
+    .equipment-specs h4 {
+      color: #7157A0;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .equipment-specs ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .equipment-specs li {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .equipment-specs li:before {
+      content: "•";
+      color: #7157A0;
+      position: absolute;
+      left: 0;
+    }
+
+    @media (max-width: 768px) {
+      .equipment-header {
+        padding: 3rem 1rem;
+      }
+
+      .equipment-header h1 {
+        font-size: 2rem;
+      }
+
+      .equipment-header p {
+        font-size: 1.1rem;
+      }
+
+      .equipment-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        padding: 2rem 1rem;
+      }
+
+      .equipment-image {
+        height: 200px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .equipment-header {
+        padding: 2rem 1rem;
+      }
+
+      .equipment-header h1 {
+        font-size: 1.8rem;
+      }
+
+      .equipment-header p {
+        font-size: 1rem;
+      }
+
+      .equipment-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .equipment-image {
+        height: 180px;
+      }
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      overflow-y: auto;
+      padding: 2rem;
+    }
+
+    .modal-content {
+      background: white;
+      width: 90%;
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2rem;
+      border-radius: 20px;
+      position: relative;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      animation: modalFadeIn 0.3s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 1.5rem;
+      top: 1.5rem;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #7157A0;
+      z-index: 1;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .modal-close:hover {
+      background: #7157A0;
+      color: white;
+      transform: rotate(90deg);
+    }
+
+    .modal h2 {
+      color: #7157A0;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid #7157A0;
+    }
+
+    .equipment-description {
+      margin-bottom: 2rem;
+      line-height: 1.8;
+      font-size: 1.1rem;
+      color: #444;
+    }
+
+    .equipment-features {
+      background: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 15px;
+      margin-bottom: 2rem;
+    }
+
+    .equipment-features h3 {
+      color: #7157A0;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .equipment-features ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .equipment-features ul li {
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+      color: #444;
+      padding-left: 1rem;
+    }
+
+    .equipment-features ul li:before {
+      content: "•";
+      color: #7157A0;
+      position: absolute;
+      left: 0;
+    }
+
+    @media (max-width: 768px) {
+      .modal-content {
+        width: 95%;
+        margin: 1rem auto;
+        padding: 1.5rem;
+      }
+
+      .modal h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-bar">
+      <div class="contact-info">
+        <span><i class="fa fa-envelope"></i> saraswatieyecarecentre@gmail.com</span>
+        <span class="divider">|</span>
+        <span><i class="fa fa-phone"></i> +91 97292-36700</span>
+      </div>
+      <div class="social-icons">
+        <a href="https://www.youtube.com/channel/UC20N0oFtFyMSQimvvfKUFzA" class="social-icon youtube-icon">
+          <i class="fab fa-youtube"></i>
+        </a>
+        <a href="https://www.facebook.com/people/Saraswati-Eye-care-And-Retina-Centre/100057587073474/# " class="social-icon facebook-icon">
+          <i class="fab fa-facebook"></i>
+        </a>
+        <a href="https://www.instagram.com/saraswatieyecarecentre/" class="social-icon instagram-icon">
+          <i class="fab fa-instagram"></i>
+        </a>
+      </div>
+      <div class="top-right-buttons">
+        <a href="appointment.html" class="appointment-btn"><i class="fa fa-bell"></i> Appointment</a>
+      </div>
+    </div>
+
+    <div class="logo-nav">
+      <div class="logo">
+        <img src="assets/image/sarsawati__logo_21.png" alt="Saraswati Eye Care Centre Logo" />
+        <!-- <div class="logo-text">
+          <h1>Saraswati <span class="eye">👁</span></h1>
+          <p>EYE CARE CENTRE</p>
+        </div> -->
+      </div>
+      <button class="menu-toggle" id="menuToggle"><i class="fa fa-bars"></i></button>
+
+      <nav id="mainNav">
+        <button class="close-menu" id="closeMenu"><i class="fa fa-times"></i></button>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="services.html">Services</a>
+        <a href="carrer.html">Carrer</a>
+        <a href = "equipment.html">Equipments</a>
+        <a href="empanelment.html">Empanelment</a>
+        <a href="contact.html">Contact us</a>
+      </nav>
+    </div>
+    <div class="scroll-indicator"></div>
+  </header>
+
+
+  <div class="equipment-header">
+    <h1>Advanced Technology & Equipment</h1>
+    <p>Experience world-class eye care with our state-of-the-art diagnostic and surgical equipment, ensuring precise, safe, and effective treatment for all eye conditions.</p>
+  </div>
+
+  <div class="equipment-grid">
+    <div class="equipment-card">
+      <div class="equipment-image">
+        <img src="assets/image/equipment1.png" alt="R-Evolution Phacoemulsification System">
+        <div class="overlay" onclick="openEquipmentModal('R-Evolution Phacoemulsification + Vitrectomy System')">
+          <span>Learn More</span>
+        </div>
+      </div>
+      <div class="equipment-content">
+        <h3>R-Evolution Phacoemulsification + Vitrectomy System</h3>
+        <p>Manufacturer: Optikon, Italy</p>
+        <div class="equipment-specs">
+          <h4>Key Features:</h4>
+          <ul>
+            <li>Advanced fluidics and ultrasound power modulation</li>
+            <li>Designed for Micro-Incision Cataract Surgery (MICS)</li>
+            <li>Posterior segment surgery capabilities</li>
+            <li>Enhanced surgical safety and visual outcomes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="equipment-card">
+      <div class="equipment-image">
+        <img src="assets/image/Equipment2.jpg" alt="Anterion">
+        <div class="overlay" onclick="openEquipmentModal('Anterion')">
+          <span>Learn More</span>
+        </div>
+      </div>
+      <div class="equipment-content">
+        <h3>Anterion</h3>
+        <p>Manufacturer: Heidelberg Engineering, Germany</p>
+        <div class="equipment-specs">
+          <h4>Key Features:</h4>
+          <ul>
+            <li>High-end swept-source OCT-based analyzer</li>
+            <li>Detailed corneal and anterior chamber imaging</li>
+            <li>Premium IOL planning capabilities</li>
+            <li>Ideal for post-LASIK and irregular corneas</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="equipment-card">
+      <div class="equipment-image">
+        <img src="assets/image/Eqipment3.png" alt="Topcon 3D OCT Maestro">
+        <div class="overlay" onclick="openEquipmentModal('Topcon 3D OCT Maestro')">
+          <span>Learn More</span>
+        </div>
+      </div>
+      <div class="equipment-content">
+        <h3>Topcon 3D OCT Maestro</h3>
+        <p>Manufacturer: Topcon</p>
+        <div class="equipment-specs">
+          <h4>Key Features:</h4>
+          <ul>
+            <li>Fully automated 3D OCT system</li>
+            <li>True-color fundus camera integration</li>
+            <li>Advanced macular disease diagnosis</li>
+            <li>Optic nerve and glaucoma assessment</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="equipment-card">
+      <div class="equipment-image">
+        <img src="assets/image/equipment4.png" alt="Topcon Fundus Fluorescein Angiography">
+        <div class="overlay" onclick="openEquipmentModal('Topcon Fundus Fluorescein Angiography (FFA)')">
+          <span>Learn More</span>
+        </div>
+      </div>
+      <div class="equipment-content">
+        <h3>Topcon Fundus Fluorescein Angiography (FFA)</h3>
+        <p>Manufacturer: Topcon</p>
+        <div class="equipment-specs">
+          <h4>Key Features:</h4>
+          <ul>
+            <li>Real-time retinal circulation imaging</li>
+            <li>Diabetic retinopathy management</li>
+            <li>Retinal vein occlusion assessment</li>
+            <li>Wet AMD evaluation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="equipment-card">
+      <div class="equipment-image">
+        <img src="assets/image/equipment5.png" alt="ZEISS Green Laser">
+        <div class="overlay" onclick="openEquipmentModal('ZEISS Green Laser (532 nm)')">
+          <span>Learn More</span>
+        </div>
+      </div>
+      <div class="equipment-content">
+        <h3>ZEISS Green Laser (532 nm)</h3>
+        <p>Manufacturer: ZEISS</p>
+        <div class="equipment-specs">
+          <h4>Key Features:</h4>
+          <ul>
+            <li>Precision retinal photocoagulation</li>
+            <li>Panretinal photocoagulation capability</li>
+            <li>Focal laser treatment</li>
+            <li>Diabetic and vascular retinal disease management</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="equipment-card">
+      <div class="equipment-image">
+        <img src="assets/image/equipment6.png" alt="Automated Visual Field Analyzer">
+        <div class="overlay" onclick="openEquipmentModal('Automated Visual Field Analyzer')">
+          <span>Learn More</span>
+        </div>
+      </div>
+      <div class="equipment-content">
+        <h3>Automated Visual Field Analyzer</h3>
+        <p>Manufacturer: Topcon</p>
+        <div class="equipment-specs">
+          <h4>Key Features:</h4>
+          <ul>
+            <li>Peripheral vision assessment</li>
+            <li>Glaucoma monitoring</li>
+            <li>Neurological evaluation</li>
+            <li>Driving eligibility testing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="equipment-card">
+      <div class="equipment-image">
+        <img src="assets/image/equipment7.png" alt="Topcon Slit Lamp">
+        <div class="overlay" onclick="openEquipmentModal('Topcon Slit Lamp')">
+          <span>Learn More</span>
+        </div>
+      </div>
+      <div class="equipment-content">
+        <h3>Topcon Slit Lamp</h3>
+        <p>Manufacturer: Topcon</p>
+        <div class="equipment-specs">
+          <h4>Key Features:</h4>
+          <ul>
+            <li>High-resolution front segment examination</li>
+            <li>Infection detection</li>
+            <li>Injury assessment</li>
+            <li>Lens opacity evaluation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="equipment-card">
+      <div class="equipment-image">
+        <img src="assets/image/equipment8.png" alt="Non-Contact Tonometer">
+        <div class="overlay" onclick="openEquipmentModal('Non-Contact Tonometer')">
+          <span>Learn More</span>
+        </div>
+      </div>
+      <div class="equipment-content">
+        <h3>Non-Contact Tonometer</h3>
+        <p>Manufacturer: Topcon</p>
+        <div class="equipment-specs">
+          <h4>Key Features:</h4>
+          <ul>
+            <li>Non-invasive IOP measurement</li>
+            <li>Gentle air puff technology</li>
+            <li>Fast glaucoma screening</li>
+            <li>Patient-friendly design</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="equipment-card">
+      <div class="equipment-image">
+        <img src="assets/image/equipment9.png" alt="Goldmann Applanation Tonometer">
+        <div class="overlay" onclick="openEquipmentModal('Goldmann Applanation Tonometer')">
+          <span>Learn More</span>
+        </div>
+      </div>
+      <div class="equipment-content">
+        <h3>Goldmann Applanation Tonometer</h3>
+        <p>Manufacturer: Haag-Streit</p>
+        <div class="equipment-specs">
+          <h4>Key Features:</h4>
+          <ul>
+            <li>Gold standard IOP measurement</li>
+            <li>High accuracy readings</li>
+            <li>Critical for glaucoma diagnosis</li>
+            <li>Precise monitoring capability</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="equipment-card">
+      <div class="equipment-image">
+        <img src="assets/image/equipment10.png" alt="YAG Laser">
+        <div class="overlay" onclick="openEquipmentModal('YAG Laser (Nd:YAG)')">
+          <span>Learn More</span>
+        </div>
+      </div>
+      <div class="equipment-content">
+        <h3>YAG Laser (Nd:YAG)</h3>
+        <p>Manufacturer: ZEISS</p>
+        <div class="equipment-specs">
+          <h4>Key Features:</h4>
+          <ul>
+            <li>Posterior capsulotomy treatment</li>
+            <li>Laser iridotomy capability</li>
+            <li>Quick recovery process</li>
+            <li>Clear vision restoration</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="equipment-card">
+      <div class="equipment-image">
+        <img src="assets/image/equipment11.png" alt="Quantel Immersion A-Scan">
+        <div class="overlay" onclick="openEquipmentModal('Quantel Immersion A-Scan')">
+          <span>Learn More</span>
+        </div>
+      </div>
+      <div class="equipment-content">
+        <h3>Quantel Immersion A-Scan</h3>
+        <p>Manufacturer: Quantel Medical</p>
+        <div class="equipment-specs">
+          <h4>Key Features:</h4>
+          <ul>
+            <li>High-accuracy ultrasound biometry</li>
+            <li>Immersion technique measurement</li>
+            <li>Reduced corneal compression errors</li>
+            <li>Precise IOL power calculation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="equipment-card">
+      <div class="equipment-image">
+        <img src="assets/image/equipment12.png" alt="ZEISS Lumera 300 Microscope">
+        <div class="overlay" onclick="openEquipmentModal('ZEISS Lumera 300 Microscope with RESIGHT')">
+          <span>Learn More</span>
+        </div>
+      </div>
+      <div class="equipment-content">
+        <h3>ZEISS Lumera 300 Microscope with RESIGHT</h3>
+        <p>Manufacturer: ZEISS</p>
+        <div class="equipment-specs">
+          <h4>Key Features:</h4>
+          <ul>
+            <li>Premium surgical microscope</li>
+            <li>RESIGHT wide-angle viewing system</li>
+            <li>Enhanced visualization</li>
+            <li>Superior surgical control</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="https://wa.me/919729236700" class="whatsapp-btn" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-main">
+        <div class="footer-section about">
+          <div class="footer-logo">
+            <img src="assets/image/sarsawati__logo_21.png" alt="Saraswati Eye Care Centre Logo">
+            <div>
+              <h3>Saraswati <span class="eye">👁</span></h3>
+              <p>EYE CARE CENTRE <span class="since">Since 2010</span></p>
+            </div>
+          </div>
+          <p class="about-text">Saraswati Eye Care Centre, established in 2010, is committed to providing the best eye care services with advanced technology and experienced professionals.</p>
+        </div>
+
+        <div class="footer-section services">
+          <h3>Our Services</h3>
+          <ul>
+           <li><i class="fa fa-check"></i> Eye Examination</li>
+              <li><i class="fa fa-check"></i> Cataract Services</li>
+              <li><i class="fa fa-check"></i> Retina Services</li>
+              <li><i class="fa fa-check"></i> Glaucoma Treatment</li>
+              <li><i class="fa fa-check"></i> Pediatric Ophthalmology</li>
+              <li><i class="fa fa-check"></i> Squint Services</li>
+              <li><i class="fa fa-check"></i>  Branded Optical Shop </li>
+          </ul>
+        </div>
+
+        <div class="footer-section links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html"><i class="fa fa-angle-right"></i> Home</a></li>
+            <li><a href="about.html"><i class="fa fa-angle-right"></i> About Us</a></li>
+            <li><a href="services.html"><i class="fa fa-angle-right"></i> Services</a></li>
+            <li><a href="gallery.html"><i class="fa fa-angle-right"></i> Gallery</a></li>
+            <li><a href="contact.html"><i class="fa fa-angle-right"></i> Contact</a></li>
+            <li><a href="cancellation-refund.html"><i class="fa fa-angle-right"></i> Cancellation-refund</a></li>
+            <li><a href="terms-conditions.html"><i class="fa fa-angle-right"></i> Terms of use</a></li>
+            <li><a href="privacy-policy.html"><i class="fa fa-angle-right"></i>Privacy Policy</a></li>
+            <li><a href="shipping-delivery.html"><i class="fa fa-angle-right"></i>Shipping & Delivery</a></li>
+                
+          </ul>
+        </div>
+
+        <div class="footer-section social">
+          <h3>Connect With Us</h3>
+          <div class="social-icons">
+            <a href="https://www.youtube.com/channel/UC20N0oFtFyMSQimvvfKUFzA" class="social-icon">
+              <img src="assets/image/youtube.png" alt="YouTube">
+            </a>
+            <a href="https://www.facebook.com/people/Saraswati-Eye-care-And-Retina-Centre/100057587073474/#" class="social-icon">
+              <img src="assets/image/facebook.png" alt="Facebook">
+            </a>
+            <a href="https://www.instagram.com/saraswatieyecarecentre/" class="social-icon">
+              <img src="assets/image/instagram.png" alt="Instagram">
+            </a>
+          </div>
+          <div class="newsletter">
+            <h4>Subscribe to Newsletter</h4>
+            <form class="newsletter-form" id="newsletterForm">
+              <div class="input-group">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">
+                  <i class="fa fa-paper-plane"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-section">
+        <div class="contact-map-wrapper">
+          <div class="contact-info">
+            <h3>Contact Information</h3>
+            <div class="contact">
+              <p><i class="fa fa-phone"></i> +91 97292-36700</p>
+              <p><i class="fa fa-envelope"></i> saraswatieyecarecentre@gmail.com</p>
+            </div>
+          </div>
+          <div class="map-section">
+            <h3>Our Location</h3>
+            <div class="map-container">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d13915.68726212107!2d76.325329!3d29.313969000000004!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391204530f997803%3A0xcfaa462e2c2ba3c1!2sSaraswati%20Eye%20Care%20and%20Retina%20Centre!5e0!3m2!1sen!2sin!4v1746867451317!5m2!1sen!2sin" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Saraswati Eye Care Centre. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeModal()">&times;</span>
+      <h2 id="modalTitle"></h2>
+      <div id="modalDescription"></div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Mobile menu functionality
+      const menuToggle = document.getElementById('menuToggle');
+      const mainNav = document.getElementById('mainNav');
+      const closeMenu = document.getElementById('closeMenu');
+
+      menuToggle.addEventListener('click', function () {
+        mainNav.classList.add('active');
+      });
+
+      closeMenu.addEventListener('click', function () {
+        mainNav.classList.remove('active');
+      });
+
+      // Add click event listeners to all overlays
+      const overlays = document.querySelectorAll('.overlay');
+      overlays.forEach(overlay => {
+        overlay.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const equipment = this.getAttribute('onclick').match(/'([^']+)'/)[1];
+          openEquipmentModal(equipment);
+        });
+      });
+    });
+
+    function getEquipmentDescription(equipment) {
+      const descriptions = {
+        'R-Evolution Phacoemulsification + Vitrectomy System': {
+          title: 'R-Evolution Phacoemulsification + Vitrectomy System',
+          description: `A versatile and modern platform designed for Micro-Incision Cataract Surgery (MICS) and posterior segment surgeries. Known for its advanced fluidics and ultrasound power modulation, it enhances surgical safety and visual outcomes.`,
+          features: [
+            'Advanced fluidics and ultrasound power modulation',
+            'Designed for Micro-Incision Cataract Surgery (MICS)',
+            'Posterior segment surgery capabilities',
+            'Enhanced surgical safety and visual outcomes',
+            'Manufactured by Optikon, Italy',
+            'State-of-the-art surgical platform'
+          ]
+        },
+        'Anterion': {
+          title: 'Anterion',
+          description: `A high-end swept-source OCT-based anterior segment analyzer. It delivers detailed corneal, anterior chamber, and lens imaging—essential for toric and premium IOL planning, especially in post-LASIK and irregular corneas.`,
+          features: [
+            'High-end swept-source OCT-based analyzer',
+            'Detailed corneal and anterior chamber imaging',
+            'Premium IOL planning capabilities',
+            'Ideal for post-LASIK and irregular corneas',
+            'Manufactured by Heidelberg Engineering, Germany',
+            'Advanced diagnostic capabilities'
+          ]
+        },
+        'Topcon 3D OCT Maestro': {
+          title: 'Topcon 3D OCT Maestro',
+          description: `A fully automated system that integrates 3D OCT and a true-color fundus camera. It plays a key role in diagnosing macular diseases, optic nerve pathologies, and glaucoma.`,
+          features: [
+            'Fully automated 3D OCT system',
+            'True-color fundus camera integration',
+            'Advanced macular disease diagnosis',
+            'Optic nerve and glaucoma assessment',
+            'Manufactured by Topcon',
+            'Comprehensive diagnostic capabilities'
+          ]
+        },
+        'Topcon Fundus Fluorescein Angiography (FFA)': {
+          title: 'Topcon Fundus Fluorescein Angiography (FFA)',
+          description: `Provides real-time imaging of the retinal circulation. Vital for managing conditions like diabetic retinopathy, retinal vein occlusion, and wet AMD.`,
+          features: [
+            'Real-time retinal circulation imaging',
+            'Diabetic retinopathy management',
+            'Retinal vein occlusion assessment',
+            'Wet AMD evaluation',
+            'Manufactured by Topcon',
+            'Advanced retinal imaging'
+          ]
+        },
+        'ZEISS Green Laser (532 nm)': {
+          title: 'ZEISS Green Laser (532 nm)',
+          description: `A precision laser for retinal photocoagulation procedures such as panretinal photocoagulation and focal laser in diabetic and vascular retinal diseases.`,
+          features: [
+            'Precision retinal photocoagulation',
+            'Panretinal photocoagulation capability',
+            'Focal laser treatment',
+            'Diabetic and vascular retinal disease management',
+            'Manufactured by ZEISS',
+            'Advanced laser technology'
+          ]
+        },
+        'Automated Visual Field Analyzer': {
+          title: 'Automated Visual Field Analyzer',
+          description: `Detects and monitors changes in peripheral vision. A critical tool for glaucoma assessment, neurological evaluation, and driving eligibility tests.`,
+          features: [
+            'Peripheral vision assessment',
+            'Glaucoma monitoring',
+            'Neurological evaluation',
+            'Driving eligibility testing',
+            'Manufactured by Topcon',
+            'Comprehensive visual field analysis'
+          ]
+        },
+        'Topcon Slit Lamp': {
+          title: 'Topcon Slit Lamp',
+          description: `Offers detailed, high-resolution examination of the eye's front segment, helping detect infections, injuries, inflammations, and lens opacities.`,
+          features: [
+            'High-resolution front segment examination',
+            'Infection detection',
+            'Injury assessment',
+            'Lens opacity evaluation',
+            'Manufactured by Topcon',
+            'Advanced examination capabilities'
+          ]
+        },
+        'Non-Contact Tonometer': {
+          title: 'Non-Contact Tonometer',
+          description: `Uses a gentle puff of air to measure intraocular pressure (IOP)—a fast and non-invasive glaucoma screening method.`,
+          features: [
+            'Non-invasive IOP measurement',
+            'Gentle air puff technology',
+            'Fast glaucoma screening',
+            'Patient-friendly design',
+            'Manufactured by Topcon',
+            'Quick and comfortable testing'
+          ]
+        },
+        'Goldmann Applanation Tonometer': {
+          title: 'Goldmann Applanation Tonometer',
+          description: `Recognized worldwide as the gold standard for accurate IOP measurement, critical in glaucoma diagnosis and monitoring.`,
+          features: [
+            'Gold standard IOP measurement',
+            'High accuracy readings',
+            'Critical for glaucoma diagnosis',
+            'Precise monitoring capability',
+            'Manufactured by Haag-Streit',
+            'Industry standard measurement tool'
+          ]
+        },
+        'YAG Laser (Nd:YAG)': {
+          title: 'YAG Laser (Nd:YAG)',
+          description: `Used for posterior capsulotomy (clearing vision after cataract surgery) and laser iridotomy in narrow-angle glaucoma, offering quick recovery and clear vision.`,
+          features: [
+            'Posterior capsulotomy treatment',
+            'Laser iridotomy capability',
+            'Quick recovery process',
+            'Clear vision restoration',
+            'Manufactured by ZEISS',
+            'Advanced laser treatment'
+          ]
+        },
+        'Quantel Immersion A-Scan': {
+          title: 'Quantel Immersion A-Scan',
+          description: `A high-accuracy ultrasound biometer that provides axial length measurement with immersion technique, reducing corneal compression errors in IOL power calculation.`,
+          features: [
+            'High-accuracy ultrasound biometry',
+            'Immersion technique measurement',
+            'Reduced corneal compression errors',
+            'Precise IOL power calculation',
+            'Manufactured by Quantel Medical',
+            'Advanced measurement technology'
+          ]
+        },
+        'ZEISS Lumera 300 Microscope with RESIGHT': {
+          title: 'ZEISS Lumera 300 Microscope with RESIGHT',
+          description: `A premium surgical microscope designed for both cataract and retina surgeries, equipped with RESIGHT wide-angle viewing system for enhanced visualization and surgical control.`,
+          features: [
+            'Premium surgical microscope',
+            'RESIGHT wide-angle viewing system',
+            'Enhanced visualization',
+            'Superior surgical control',
+            'Manufactured by ZEISS',
+            'Advanced surgical visualization'
+          ]
+        }
+      };
+      return descriptions[equipment] || null;
+    }
+
+    function openEquipmentModal(equipment) {
+      const equipmentData = getEquipmentDescription(equipment);
+      if (!equipmentData) return;
+
+      const modal = document.getElementById('modal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDescription = document.getElementById('modalDescription');
+      
+      modalTitle.textContent = equipmentData.title;
+      
+      let content = `
+        <div class="equipment-description">
+          <p>${equipmentData.description}</p>
+        </div>
+        <div class="equipment-features">
+          <h3>Key Features:</h3>
+          <ul>
+            ${equipmentData.features.map(feature => `<li>${feature}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+      
+      modalDescription.innerHTML = content;
+      modal.style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('modal');
+      modal.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const modal = document.getElementById('modal');
+      if (event.target == modal) {
+        closeModal();
+      }
+    }
+
+    // Close modal when pressing Escape key
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeModal();
+      }
+    });
+  </script>
+  <script src="assets/js/script.js"></script>
+</body>
+</html> 

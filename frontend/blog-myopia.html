@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Myopia in Children: Causes, Signs & How to Prevent It - Saraswati Eye Care Centre</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.cdnfonts.com/css/bank-gothic" rel="stylesheet">
+    <link rel="icon" href="assets/image/logoooooooooooooo.png">
+    <script src="https://use.fontawesome.com/releases/v5.15.4/js/all.js" defer></script>
+    <style>
+
+
+
+
+   .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: #7157A0;
+      cursor: pointer;
+      padding: 0.5rem;
+      margin-left: auto;
+    } 
+
+    .close-menu {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: white;
+      cursor: pointer;
+      padding: 0.5rem;
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .logo-nav {
+        justify-content: space-between;
+        padding: 1rem;
+        position: relative;
+      }
+
+      .menu-toggle {
+        display: block;
+        position: absolute;
+        right: 1rem;
+        top: 0.5rem;
+       } 
+
+      #mainNav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background: #7157A0;
+        padding: 4rem 2rem 2rem;
+        transition: right 0.3s ease;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        overflow-y: auto;
+      }
+
+      #mainNav.active {
+        right: 0;
+      }
+
+      #mainNav a {
+        color: white;
+        font-size: 1.1rem;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        display: block;
+        width: 100%;
+      }
+
+      .close-menu {
+        display: block;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .menu-toggle {
+        right: 0.5rem;
+        top: 0.3rem;
+      }
+
+      #mainNav {
+        width: 100%;
+        max-width: none;
+      }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        .blog-post {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .blog-post h1 {
+            color: #7157A0;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .blog-post h2 {
+            color: #7157A0;
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem;
+        }
+
+        .blog-post p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 1rem;
+        }
+
+        .blog-post .hindi {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-post ul {
+            list-style-type: disc;
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-post li {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-post .conclusion {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        .blog-post .cta {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .blog-post .cta a {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #7157A0;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .blog-post .cta a:hover {
+            background: #5a4580;
+        }
+
+        @media (max-width: 768px) {
+            .blog-post {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .blog-post h1 {
+                font-size: 2rem;
+            }
+
+            .blog-post h2 {
+                font-size: 1.5rem;
+            }
+
+            .blog-post p, .blog-post .hindi, .blog-post li {
+                font-size: 1rem;
+            }
+        }
+
+
+
+
+
+         .whatsapp-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25d366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      text-align: center;
+      font-size: 30px;
+      box-shadow: 2px 2px 3px rgba(0,0,0,0.2);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .whatsapp-btn:hover {
+      background-color: #128C7E;
+      transform: scale(1.1);
+    }
+
+    @media (max-width: 768px) {
+      .whatsapp-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 25px;
+        bottom: 15px;
+        right: 15px;
+      }
+    }
+    </style>
+</head>
+<body>
+   
+ <header>
+    <div class="top-bar">
+      <div class="contact-info">
+        <span><i class="fa fa-envelope"></i> saraswatieyecarecentre@gmail.com</span>
+        <span class="divider">|</span>
+        <span><i class="fa fa-phone"></i> +91 97292-36700</span>
+      </div>
+      <div class="social-icons">
+        <a href="https://www.youtube.com/channel/UC20N0oFtFyMSQimvvfKUFzA" class="social-icon youtube-icon">
+          <i class="fab fa-youtube"></i>
+        </a>
+        <a href="https://www.facebook.com/people/Saraswati-Eye-care-And-Retina-Centre/100057587073474/# " class="social-icon facebook-icon">
+          <i class="fab fa-facebook"></i>
+        </a>
+        <a href="https://www.instagram.com/saraswatieyecarecentre/" class="social-icon instagram-icon">
+          <i class="fab fa-instagram"></i>
+        </a>
+      </div>
+      <div class="top-right-buttons">
+        <a href="appointment.html" class="appointment-btn"><i class="fa fa-bell"></i> Appointment</a>
+      </div>
+    </div>
+
+    <div class="logo-nav">
+      <div class="logo">
+        <img src="assets/image/sarsawati__logo_21.png" alt="Saraswati Eye Care Centre Logo" />
+        <!-- <div class="logo-text">
+          <h1>Saraswati <span class="eye">👁</span></h1>
+          <p>EYE CARE CENTRE</p>
+        </div> -->
+      </div>
+      <button class="menu-toggle" id="menuToggle"><i class="fa fa-bars"></i></button>
+
+      <nav id="mainNav">
+        <button class="close-menu" id="closeMenu"><i class="fa fa-times"></i></button>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="services.html">Services</a>
+        <a href="carrer.html">Carrer</a>
+        <a href = "equipment.html">Equipments</a>
+        <a href="empanelment.html">Empanelment</a>
+        <a href="contact.html">Contact us</a>
+      </nav>
+    </div>
+    <div class="scroll-indicator"></div>
+  </header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="blog-post">
+        <h1>Myopia in Children: Causes, Signs & How to Prevent It</h1>
+        <p class="hindi">बच्चों में मायोपिया: कारण, लक्षण और रोकथाम</p>
+
+        <p>Myopia, also known as nearsightedness, is becoming increasingly common among children, especially due to increased screen time, reduced outdoor activities, and academic pressure. At Saraswati Eye Care Centre, Jind, we regularly see children who struggle to see the blackboard in class or squint while watching television.</p>
+        
+        <p class="hindi">मायोपिया, जिसे निकट दृष्टि दोष भी कहा जाता है, आजकल बच्चों में तेजी से बढ़ रहा है। इसका प्रमुख कारण स्क्रीन का अधिक उपयोग, कम बाहरी गतिविधियां और पढ़ाई का तनाव है। सारस्वती आई केयर सेंटर, जिंद में हम अक्सर ऐसे बच्चों को देखते हैं जिन्हें क्लास में बोर्ड देखने में दिक्कत होती है या टीवी देखने के दौरान आंखें मिचकानी पड़ती हैं।</p>
+
+        <h2>What Causes Myopia in Children?</h2>
+        <p class="hindi">बच्चों में मायोपिया के कारण</p>
+        
+        <ul>
+            <li>Excessive screen use (phones, tablets, computers)</li>
+            <li>Lack of outdoor play</li>
+            <li>Genetic predisposition (family history of glasses)</li>
+            <li>Poor lighting and reading posture</li>
+        </ul>
+
+        <ul>
+            <li class="hindi">अत्यधिक स्क्रीन का उपयोग (फोन, टैबलेट, कंप्यूटर)</li>
+            <li class="hindi">बाहरी खेलकूद की कमी</li>
+            <li class="hindi">पारिवारिक इतिहास (माता-पिता को चश्मा होना)</li>
+            <li class="hindi">खराब रोशनी और गलत पढ़ने की स्थिति</li>
+        </ul>
+
+        <h2>Signs Your Child May Have Myopia</h2>
+        <p class="hindi">बच्चे को मायोपिया होने के लक्षण</p>
+        
+        <ul>
+            <li>Squinting or frowning while looking at distant objects</li>
+            <li>Sitting too close to the TV or holding books very near</li>
+            <li>Complaints of headache or eye strain</li>
+            <li>Poor academic performance due to blurred distance vision</li>
+        </ul>
+
+        <ul>
+            <li class="hindi">दूर की चीजें देखने में आंखें मिचकाना या माथा सिकोड़ना</li>
+            <li class="hindi">टीवी के बहुत पास बैठना या किताब को आंखों के बहुत पास लाना</li>
+            <li class="hindi">सिरदर्द या आंखों में थकान की शिकायत</li>
+            <li class="hindi">धुंधली दृष्टि के कारण पढ़ाई में प्रदर्शन खराब होना</li>
+        </ul>
+
+        <h2>How to Prevent or Slow Down Myopia</h2>
+        <p class="hindi">मायोपिया को रोकने या धीमा करने के उपाय</p>
+        
+        <ul>
+            <li>Encourage outdoor play for at least 2 hours a day</li>
+            <li>Limit screen time and take regular breaks (20-20-20 rule)</li>
+            <li>Ensure good lighting while reading or writing</li>
+            <li>Regular eye check-ups every 6 months</li>
+            <li>Special lenses or eye drops may be advised by the doctor</li>
+        </ul>
+
+        <ul>
+            <li class="hindi">रोज़ाना कम से कम 2 घंटे बच्चों को बाहर खेलने के लिए प्रोत्साहित करें</li>
+            <li class="hindi">स्क्रीन टाइम सीमित करें और नियमित ब्रेक लें (20-20-20 नियम)</li>
+            <li class="hindi">पढ़ाई करते समय उचित रोशनी सुनिश्चित करें</li>
+            <li class="hindi">हर 6 महीने में आंखों की जांच करवाएं</li>
+            <li class="hindi">डॉक्टर की सलाह पर विशेष लेंस या आई ड्रॉप्स का उपयोग किया जा सकता है</li>
+        </ul>
+
+        <div class="conclusion">
+            <h2>Conclusion</h2>
+            <p class="hindi">निष्कर्ष</p>
+            
+            <p>Myopia in children is a growing concern, but early detection and proper eye care can make a big difference. If you notice any of the above signs in your child, don't delay in getting an eye check-up. At Saraswati Eye Care Centre, we offer comprehensive pediatric eye care to help your child see clearly and grow confidently.</p>
+            
+            <p class="hindi">बच्चों में मायोपिया एक बढ़ती हुई समस्या है, लेकिन समय पर पहचान और सही देखभाल से इसे काफी हद तक नियंत्रित किया जा सकता है। अगर आपके बच्चे में उपरोक्त लक्षण दिखाई दें तो तुरंत आंखों की जांच करवाएं। सारस्वती आई केयर सेंटर में हम व्यापक बाल नेत्र देखभाल सेवाएं प्रदान करते हैं ताकि आपके बच्चे को स्पष्ट दृष्टि और आत्मविश्वास मिल सके।</p>
+        </div>
+
+        <div class="cta">
+            <h2>Book your appointment today!</h2>
+            <p class="hindi">अपना अपॉइंटमेंट आज ही बुक करें!</p>
+            <a href="appointment.html">Book Appointment</a>
+        </div>
+    </div>
+
+
+
+
+
+  <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-main">
+          <div class="footer-section about">
+            <div class="footer-logo">
+              <img src="assets/image/sarsawati__logo_21.png" alt="Saraswati Eye Care Centre Logo">
+              <div>
+                <h3 style="font-family: 'Bank Gothic', sans-serif; font-weight: bold;">Saraswati <span class="eye">👁</span></h3>
+                <p style="font-family: Arial, sans-serif;">EYE CARE CENTRE</p>
+              </div>
+            </div>
+            <p class="about-text">Saraswati Eye Care Centre, established in 2010, is committed to providing the best eye care services with advanced technology and experienced professionals.</p>
+          </div>
+
+          <div class="footer-section services">
+            <h3>Our Services</h3>
+            <ul>
+             <li><i class="fa fa-check"></i> Eye Examination</li>
+              <li><i class="fa fa-check"></i> Cataract Services</li>
+              <li><i class="fa fa-check"></i> Retina Services</li>
+              <li><i class="fa fa-check"></i> Glaucoma Treatment</li>
+              <li><i class="fa fa-check"></i> Pediatric Ophthalmology</li>
+              <li><i class="fa fa-check"></i> Squint Services</li>
+              <li><i class="fa fa-check"></i>  Branded Optical Shop </li>
+            </ul>
+          </div>
+
+          <div class="footer-section links">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="index.html"><i class="fa fa-angle-right"></i> Home</a></li>
+              <li><a href="about.html"><i class="fa fa-angle-right"></i> About Us</a></li>
+              <li><a href="services.html"><i class="fa fa-angle-right"></i> Services</a></li>
+              <li><a href="gallery.html"><i class="fa fa-angle-right"></i> Gallery</a></li>
+              <li><a href="contact.html"><i class="fa fa-angle-right"></i> Contact</a></li>
+              <li><a href="cancellation-refund.html"><i class="fa fa-angle-right"></i> Cancellation-refund</a></li>
+              <li><a href="terms-conditions.html"><i class="fa fa-angle-right"></i> Terms of use</a></li>
+              <li><a href="privacy-policy.html"><i class="fa fa-angle-right"></i>Privacy Policy</a></li>
+              <li><a href="shipping-delivery.html"><i class="fa fa-angle-right"></i>Shipping & Delivery</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section social">
+            <h3>Connect With Us</h3>
+            <div class="social-icons">
+              <a href="https://www.youtube.com/channel/UC20N0oFtFyMSQimvvfKUFzA" class="social-icon youtube-icon">
+                <i class="fab fa-youtube"></i>
+              </a>
+              <a href="https://www.facebook.com/people/Saraswati-Eye-care-And-Retina-Centre/100057587073474/# " class="social-icon facebook-icon">
+                <i class="fab fa-facebook"></i>
+              </a>
+              <a href="https://www.instagram.com/saraswatieyecarecentre/" class="social-icon instagram-icon">
+                <i class="fab fa-instagram"></i>
+              </a>
+            </div>
+            <div class="newsletter">
+              <h4>Subscribe to Newsletter</h4>
+              <form class="newsletter-form" id="newsletterForm">
+                <div class="input-group">
+                  <input type="email" placeholder="Enter your email" required>
+                  <button type="submit">
+                    <i class="fa fa-paper-plane"></i>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom-section">
+          <div class="contact-map-wrapper">
+            <div class="contact-info">
+              <h3>Contact Information</h3>
+              <div class="contact">
+                <p><i class="fa fa-phone"></i> +91 97292-36700</p>
+                <p><i class="fa fa-envelope"></i> saraswatieyecarecentre@gmail.com</p>
+              </div>
+            </div>
+            <div class="map-section">
+              <h3>Our Location</h3>
+              <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d13915.68726212107!2d76.325329!3d29.313969000000004!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391204530f997803%3A0xcfaa462e2c2ba3c1!2sSaraswati%20Eye%20Care%20and%20Retina%20Centre!5e0!3m2!1sen!2sin!4v1746867451317!5m2!1sen!2sin" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+ 
+
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 Saraswati Eye Care Centre. All rights reserved.</p>
+      </div>
+    </footer>
+
+
+
+
+
+
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const closeMenu = document.getElementById('closeMenu');
+            const mainNav = document.getElementById('mainNav');
+
+            menuToggle.addEventListener('click', function() {
+                mainNav.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            closeMenu.addEventListener('click', function() {
+                mainNav.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+
+            document.addEventListener('click', function(event) {
+                if (mainNav.classList.contains('active') && 
+                    !mainNav.contains(event.target) && 
+                    !menuToggle.contains(event.target)) {
+                    mainNav.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+
+            const navLinks = mainNav.getElementsByTagName('a');
+            for (let link of navLinks) {
+                link.addEventListener('click', function() {
+                    mainNav.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                });
+            }
+        });
+    </script>
+
+
+
+
+
+  <a href="https://wa.me/919729236700" class="whatsapp-btn" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</body>
+</html> 
